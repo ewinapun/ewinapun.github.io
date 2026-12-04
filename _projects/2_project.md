@@ -2,7 +2,7 @@
 layout: page
 title: SubID simulations
 description: Adaptive subspace identification algorithm for dynamic tracking
-img: /assets/img/dynamic_tracking_project/auto(1)-eig-99.png
+img: /assets/img/dynamic_tracking_project/thumbnail_sq.png
 ---
 
 On this page, I will go over what I wrote on my senior thesis. I only extract key research ideas and figures from my thesis.

@@ -7,8 +7,17 @@
 }
 .contacticon {
     display: block;
-    font-size: 60px;
-    margin: 10px;
+    font-size: 1.25rem;
+    margin: 6px 0;
+    letter-spacing: 0.55rem;
+    text-shadow: none;
+}
+.contacticon a {
+    margin: 0 0.1rem;
+    text-shadow: none;
+}
+.contacticon i {
+    text-shadow: none;
 }
 .center{
     text-align: center;

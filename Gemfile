@@ -8,3 +8,10 @@ group :jekyll_plugins do
     gem 'jemoji'
     gem 'unicode_utils'
 end
+
+# Ruby 3.4+/4.0 no longer ship these as default gems
+gem 'csv'
+gem 'logger'
+gem 'base64'
+gem 'bigdecimal'
+gem 'webrick'

@@ -1,0 +1,142 @@
+@charset "utf-8";
+/* Fixed neural network stage behind all page content */
+#neural-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 48%, #261618 0%, #110A0C 52%, #060405 100%);
+}
+
+#neural-bg canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+body.has-neural-bg {
+  background: #060405;
+  color: rgba(255, 246, 240, 0.92);
+}
+
+body.has-neural-bg .site-header {
+  background-color: rgba(12, 7, 9, 0.28);
+  border-bottom: 1px solid rgba(255, 220, 190, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+body.has-neural-bg .site-header a,
+body.has-neural-bg .site-title a,
+body.has-neural-bg .page-link {
+  color: rgba(255, 236, 220, 0.92);
+}
+
+body.has-neural-bg .page-link:hover {
+  color: #f0c9a8;
+}
+
+body.has-neural-bg .page-content,
+body.has-neural-bg footer,
+body.has-neural-bg .site-header {
+  position: relative;
+  z-index: 1;
+}
+
+body.has-neural-bg .page-content .wrapper {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body.has-neural-bg .page-content .wrapper {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+body.has-neural-bg .profile img {
+  text-shadow: none;
+}
+
+body.has-neural-bg .post-title,
+body.has-neural-bg .post-description,
+body.has-neural-bg h1,
+body.has-neural-bg h2,
+body.has-neural-bg h3,
+body.has-neural-bg h4,
+body.has-neural-bg h5,
+body.has-neural-bg p,
+body.has-neural-bg li,
+body.has-neural-bg td,
+body.has-neural-bg th,
+body.has-neural-bg .address,
+body.has-neural-bg .news,
+body.has-neural-bg article {
+  color: rgba(255, 246, 240, 0.92);
+}
+
+body.has-neural-bg a {
+  color: #e8b48a;
+}
+
+body.has-neural-bg a:hover {
+  color: #f6d2b0;
+}
+
+body.has-neural-bg .profile img {
+  border: 2px solid rgba(255, 220, 190, 0.25);
+}
+
+body.has-neural-bg .project .thumbnail a span {
+  background: rgba(8, 4, 6, 0.72);
+}
+
+body.has-neural-bg footer {
+  background-color: rgba(8, 4, 6, 0.35);
+  border-top: 1px solid rgba(255, 220, 190, 0.08);
+}
+
+body.has-neural-bg .site-nav .menu-icon > svg path {
+  fill: rgba(255, 236, 220, 0.92);
+}
+
+@media (max-width: 600px) {
+  body.has-neural-bg .site-nav {
+    background-color: rgba(12, 7, 9, 0.92);
+    border-color: rgba(255, 220, 190, 0.12);
+  }
+}
+
+body.has-neural-bg .news table,
+body.has-neural-bg table {
+  color: rgba(255, 246, 240, 0.9);
+}
+
+body.has-neural-bg .news .date {
+  color: rgba(240, 201, 168, 0.85);
+  white-space: nowrap;
+}
+
+body.has-neural-bg hr {
+  border-bottom-color: rgba(255, 220, 190, 0.18);
+}
+
+body.has-neural-bg pre,
+body.has-neural-bg code {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 246, 240, 0.92);
+}
+
+
+body.has-neural-bg .contacticon,
+body.has-neural-bg .contacticon a,
+body.has-neural-bg .contacticon i,
+body.has-neural-bg .social {
+  text-shadow: none;
+}
+
+body.has-neural-bg .profile img {
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+}

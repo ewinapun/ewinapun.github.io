@@ -5,7 +5,32 @@ title: Publications
 description: By categories in reversed chronological order.
 ---
 
+
 <h2>Journals and Proceedings</h2>
+
+<h3 class="year">2026</h3>
+
+G. H. Wilson, E. A. Stein, F. Kamdar, D. T. Avansino, **T. K. Pun**, R. Gross, T. Hosman, T. Singer-Clark, A. Kapitonava, L. R. Hochberg, J. D. Simeral, K. V. Shenoy, S. Druckmann, J. M. Henderson, F. R. Willett.
+
+<a href='https://doi.org/10.1038/s41551-025-01536-z'>Long-term unsupervised recalibration of cursor-based intracortical brain–computer interfaces using a hidden Markov model</a>
+
+*Nature Biomedical Engineering.* vol. 10, no. 7, pp. 1466–1484. 2026.
+
+<h3 class="year">2025</h3>
+
+C. E. Vargas-Irwin, T. Hosman, J. T. Gusman, **T. K. Pun**, J. D. Simeral, T. Singer-Clark, A. Kapitonava, C. Nicolas, N. P. Shah, D. Avansino, F. Kamdar, Z. Williams, J. M. Henderson, L. R. Hochberg.
+
+<a href='https://doi.org/10.1038/s42003-025-08557-z'>Gesture encoding in human left precentral gyrus neuronal ensembles</a>
+
+*Communications Biology.* vol. 8, no. 1315. 2025.
+
+<h3 class="year">2025</h3>
+
+M. C. Ottenhoff, R. Li, **T. K. Pun**, S. Allcroft, A. Dempsey, A. Acosta, B. Lacayo, et al.
+
+Simultaneous Bimanual Neural Control of Two Cursors by Person with Tetraplegia with Microelectrode Arrays in Bilateral Precentral Gyri
+
+*Muscle & Nerve.* vol. 72, pp. S97. 2025.
 
 <h3 class="year">2024</h3>
 
@@ -15,13 +40,6 @@ description: By categories in reversed chronological order.
 
 *Nature Communications Biology.* vol. 7, no. 1363. 2024.
 
-<h3 class="year">2024</h3>
-
-C. E. Vargas-Irwin, T. Hosman, J. T. Gusman, **T. K. Pun**, J. D. Simeral, T. Singer-Clark, A. Kapitonava, C. Nicolas, N. P. Shah, D. Avansino, F. Kamdar, Z. Williams, J. M. Henderson, L. Hochberg.
-<a href='https://www.biorxiv.org/content/10.1101/2024.08.23.608325v1'>Gesture encoding in human left precentral gyrus neuronal ensembles</a>
-
-*In review.*
-
 <h3 class="year">2023</h3>
 
 **T. K. Pun**\*, T. Hosman\*, A. Kapitonava, J. D. Simeral, and L. R. Hochberg. (\*co-first authors)
@@ -29,14 +47,6 @@ C. E. Vargas-Irwin, T. Hosman, J. T. Gusman, **T. K. Pun**, J. D. Simeral, T. Si
 <a href='/assets/pdf/NER2023.pdf'>Months-long high-performance fixed LSTM decoder for cursor control in human intracortical brain-computer interfaces</a>
 
 *11th International IEEE/EMBS Conference on Neural Engineering*, Baltimore, Maryland. USA. pp. 1-5. doi: 10.1109/NER52421.2023.10123740
-
-<h3 class="year">2023</h3>
-
-G. H. Wilson, E. A. Stein, F. Kamdar, D. T. Avansino, **T. K. Pun**, R. Gross, T. Hosman, T. Singer-Clark, A. Kapitonava, L. R. Hochberg, J. D. Simeral, K. V. Shenoy, S. Druckmann, J. M. Henderson, F. R. Willett. 
-
-<a href='https://www.biorxiv.org/content/10.1101/2023.02.03.527022v1'>Long-term unsupervised recalibration of cursor BCIs</a>
-
-*In review.*
 
 <h3 class="year">2018</h3>
 

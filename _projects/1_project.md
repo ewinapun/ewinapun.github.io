@@ -2,7 +2,7 @@
 layout: page
 title: BioMEMS
 description: tracking microbubble length with image processing
-img: /assets/img/BioMEMS_project/bubble.gif
+img: /assets/img/BioMEMS_project/thumbnail_sq.gif
 ---
 
 <p>

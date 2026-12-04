@@ -2,7 +2,7 @@
   <h2>news</h2>
   {% if site.news  %}
     <table>
-    {% assign news = site.news | reverse %}
+    {% assign news = site.news | sort: "date" | reverse %}
     {% for item in news limit: site.news_limit %}
       <tr>
         <td class="date">{{ item.date | date: "%b %-d, %Y" }}</td>

@@ -3,7 +3,9 @@
 
   {% include head.html %}
   {% include scripts/mathjax.html %}
-  <body>
+  <body class="has-neural-bg">
+
+    <div id="neural-bg" aria-hidden="true"></div>
 
     {% include header.html %}
 
@@ -17,6 +19,8 @@
     {% include footer.html %}
 
     {% include hemline.html %}
+
+    <script src="{{ '/assets/js/neural-bg.js' | prepend: site.baseurl | prepend: site.url }}"></script>
 
   </body>
 
