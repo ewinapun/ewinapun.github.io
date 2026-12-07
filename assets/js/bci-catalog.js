@@ -4019,15 +4019,16 @@
     const svgRect = svg.getBoundingClientRect();
     if (!svgRect.width || !svgRect.height) return;
 
+    // World transform: screen = ((world - view) * s) mapped through fixed viewBox
     const v = state.view;
-    const scaleX = svgRect.width / v.w;
-    const scaleY = svgRect.height / v.h;
-    const nodeX = svgRect.left - stageRect.left + (node.x - v.x) * scaleX;
-    const nodeY = svgRect.top - stageRect.top + (node.y - v.y) * scaleY;
-    // Nodes counter-scale with zoom, so on-screen radius ≈ base radius in CSS px
-    const r = nodeRadius(node) * (Math.max(scaleX, scaleY) / zoomScale());
+    const s = VIEW_W / v.w;
+    const cssPerSvg = svgRect.width / VIEW_W;
+    const nodeX = svgRect.left - stageRect.left + (node.x - v.x) * s * cssPerSvg;
+    const nodeY = svgRect.top - stageRect.top + (node.y - v.y) * s * cssPerSvg;
+    // Counter-scaled nodes stay ~constant on screen; fall back if cache is cold
+    const inv = lastNodeInvScale != null ? lastNodeInvScale : 1 / s;
+    const r = Math.max(6, nodeRadius(node) * inv * s * cssPerSvg);
 
-    // Measure after content is set
     tooltip.style.left = "0px";
     tooltip.style.top = "0px";
     tooltip.style.right = "auto";
@@ -4035,24 +4036,85 @@
     const tipRect = tooltip.getBoundingClientRect();
     const tipW = tipRect.width || 280;
     const tipH = tipRect.height || 120;
-    const pad = 12;
-    const gap = Math.max(10, r + 8);
+    const pad = 10;
+    const gap = r + 14; // clear node + halo; never sit on top of the dot
+    const maxLeft = Math.max(pad, stageRect.width - tipW - pad);
+    const maxTop = Math.max(pad, stageRect.height - tipH - pad);
 
-    let left = nodeX + gap;
-    let top = nodeY - tipH / 2;
-    let placeLeft = false;
+    const candidates = [
+      { left: nodeX + gap, top: nodeY - tipH / 2, side: "right" },
+      { left: nodeX - tipW - gap, top: nodeY - tipH / 2, side: "left" },
+      { left: nodeX - tipW / 2, top: nodeY - tipH - gap, side: "top" },
+      { left: nodeX - tipW / 2, top: nodeY + gap, side: "bottom" },
+    ];
 
-    if (left + tipW > stageRect.width - pad) {
-      left = nodeX - tipW - gap;
-      placeLeft = true;
+    function clampBox(left, top) {
+      return {
+        left: Math.min(maxLeft, Math.max(pad, left)),
+        top: Math.min(maxTop, Math.max(pad, top)),
+      };
     }
-    if (left < pad) left = pad;
-    if (top < pad) top = pad;
-    if (top + tipH > stageRect.height - pad) top = Math.max(pad, stageRect.height - tipH - pad);
+
+    function overlapsNode(left, top) {
+      const nearestX = Math.min(Math.max(nodeX, left), left + tipW);
+      const nearestY = Math.min(Math.max(nodeY, top), top + tipH);
+      const dx = nearestX - nodeX;
+      const dy = nearestY - nodeY;
+      const clear = r + 6;
+      return dx * dx + dy * dy < clear * clear;
+    }
+
+    function overflowAmt(left, top) {
+      let o = 0;
+      if (left < pad) o += pad - left;
+      if (top < pad) o += pad - top;
+      if (left + tipW > stageRect.width - pad) o += left + tipW - (stageRect.width - pad);
+      if (top + tipH > stageRect.height - pad) o += top + tipH - (stageRect.height - pad);
+      return o;
+    }
+
+    let best = null;
+    for (let i = 0; i < candidates.length; i++) {
+      const c = candidates[i];
+      const rawScore = overflowAmt(c.left, c.top);
+      const clamped = clampBox(c.left, c.top);
+      const hit = overlapsNode(clamped.left, clamped.top);
+      const score = rawScore + (hit ? 1000 : 0);
+      if (!best || score < best.score) {
+        best = { ...clamped, side: c.side, score, hit };
+      }
+      // Prefer the first side that fits fully without covering the node
+      if (rawScore === 0 && !hit) {
+        best = { ...clamped, side: c.side, score: 0, hit: false };
+        break;
+      }
+    }
+
+    let left = best.left;
+    let top = best.top;
+
+    // Last-resort nudge if clamping still covered the node
+    if (overlapsNode(left, top)) {
+      if (best.side === "right") left = Math.min(maxLeft, nodeX + gap);
+      else if (best.side === "left") left = Math.max(pad, nodeX - tipW - gap);
+      else if (best.side === "top") top = Math.max(pad, nodeY - tipH - gap);
+      else top = Math.min(maxTop, nodeY + gap);
+
+      // If horizontal sides still collide (narrow stage), park above/below
+      if (overlapsNode(left, top)) {
+        const above = nodeY - tipH - gap;
+        const below = nodeY + gap;
+        if (above >= pad) top = above;
+        else if (below + tipH <= stageRect.height - pad) top = below;
+        left = Math.min(maxLeft, Math.max(pad, nodeX - tipW / 2));
+      }
+      left = Math.min(maxLeft, Math.max(pad, left));
+      top = Math.min(maxTop, Math.max(pad, top));
+    }
 
     tooltip.style.left = `${Math.round(left)}px`;
     tooltip.style.top = `${Math.round(top)}px`;
-    tooltip.classList.toggle("is-left", placeLeft);
+    tooltip.classList.toggle("is-left", best.side === "left");
   }
 
   function scrollToCard(root, id) {
