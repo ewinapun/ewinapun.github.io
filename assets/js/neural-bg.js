@@ -393,7 +393,20 @@
     pulseAmps[0] = 0.78;
 
     var last = performance.now();
-    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var staticMode = host.getAttribute("data-static") === "true";
+    var reduced = staticMode || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    // Freeze a flattering mid-pulse pose for static / reduced-motion pages.
+    if (staticMode) {
+      clock = 1.35;
+      pulseFronts[0] = 0.42;
+      pulseAmps[0] = 0.55;
+      material.uniforms.uTime.value = clock;
+      material.uniforms.uBeatPulse.value = 0.28;
+      group.rotation.y = clock * 0.12;
+      group.rotation.x = Math.sin(clock * 0.22) * 0.11;
+      group.rotation.z = Math.cos(clock * 0.16) * 0.04;
+    }
 
     function onResize() {
       var w = window.innerWidth;
@@ -403,8 +416,14 @@
       renderer.setSize(w, h);
       backdropMat.uniforms.uAspect.value = w / h;
       material.uniforms.uPixelRatio.value = renderer.getPixelRatio();
+      if (staticMode) renderer.render(scene, camera);
     }
     window.addEventListener("resize", onResize);
+
+    if (staticMode) {
+      renderer.render(scene, camera);
+      return;
+    }
 
     function frame(now) {
       requestAnimationFrame(frame);

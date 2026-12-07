@@ -1,0 +1,45 @@
+name: Missing dataset suggestion
+description: Suggest a public BCI / neural dataset to add to the catalog
+title: "[dataset] "
+labels: ["dataset-suggestion"]
+body:
+  - type: input
+    id: dataset_name
+    attributes:
+      label: Dataset name
+      placeholder: e.g. Inner speech in motor cortex (Kunz et al. 2025)
+    validations:
+      required: true
+  - type: input
+    id: dataset_url
+    attributes:
+      label: Dataset URL / DOI
+      placeholder: https://doi.org/10.5061/dryad... or DANDI / OpenNeuro link
+    validations:
+      required: true
+  - type: dropdown
+    id: method
+    attributes:
+      label: Recording method (best guess)
+      options:
+        - Utah / intracortical
+        - Neuropixels
+        - ECoG
+        - sEEG / iEEG
+        - DBS / LFP
+        - fMRI
+        - Ultrasound / fUS
+        - MEA
+        - EEG
+        - Other / unsure
+  - type: textarea
+    id: notes
+    attributes:
+      label: Why it belongs / notes
+      description: Lab, task, paper, species, or anything useful.
+      placeholder: Human BrainGate speech BCI on Dryad; includes closed-loop blocks...
+  - type: input
+    id: contact
+    attributes:
+      label: Your email (optional)
+      placeholder: you@example.com

@@ -69,6 +69,43 @@
     }
 }
 
+.project--text {
+    .project-text-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        padding: 1.1rem 1.15rem;
+        text-decoration: none;
+        border: 1px solid rgba(255, 220, 190, 0.22);
+        background:
+            linear-gradient(160deg, rgba(34, 22, 28, 0.92), rgba(10, 7, 10, 0.96)),
+            radial-gradient(circle at 20% 15%, rgba(240, 201, 168, 0.12), transparent 55%);
+        color: rgba(255, 246, 240, 0.92);
+        box-sizing: border-box;
+        transition: border-color 0.18s ease, transform 0.18s ease;
+
+        h1 {
+            margin: 0 0 0.45rem;
+            font-size: 1.2rem;
+            color: rgba(255, 246, 240, 0.98);
+        }
+
+        p {
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.4;
+            color: rgba(255, 246, 240, 0.7);
+        }
+
+        &:hover {
+            border-color: rgba(240, 201, 168, 0.55);
+            transform: translateY(-1px);
+        }
+    }
+}
+
 @include media-query($on-palm) {
     .project {
         width: 50%;

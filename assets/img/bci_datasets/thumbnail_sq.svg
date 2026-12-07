@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#1a1520"/>
+      <stop offset="100%" stop-color="#0b0a10"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="640" fill="url(#g)"/>
+  <!-- subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M80 80 H560 V560 H80 Z"/>
+    <path d="M80 240 H560 M80 400 H560 M240 80 V560 M400 80 V560"/>
+  </g>
+  <circle cx="180" cy="160" r="3" fill="#e8e8e8" opacity="0.7"/>
+  <circle cx="320" cy="120" r="2.5" fill="#e8e8e8" opacity="0.5"/>
+  <circle cx="460" cy="180" r="3" fill="#c4a574" opacity="0.8"/>
+  <circle cx="280" cy="200" r="2" fill="#e8e8e8" opacity="0.4"/>
+  <line x1="180" y1="160" x2="320" y2="120" stroke="#e8e8e8" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="320" y1="120" x2="460" y2="180" stroke="#c4a574" stroke-opacity="0.35" stroke-width="1"/>
+  <line x1="180" y1="160" x2="280" y2="200" stroke="#e8e8e8" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="320" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="72" fill="#f2f2f2">iBCI</text>
+  <text x="320" y="360" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="4" fill="#c4a574">DATASET CATALOG</text>
+  <text x="320" y="420" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#999999">Utah · ECoG · sEEG · DBS</text>
+</svg>

@@ -14,7 +14,7 @@ news: true
 social: true
 ---
 
-I joined <a href="https://www.tacit.ai" target="_blank" rel="noopener">Tacit</a> as a founding computational neuroscientist. I work on multimodal ML model evaluation and everything data—from collection and quality control to analysis and visualization. My Ph.D. research focused on designing stable and reliable brain-computer interfaces for long-term continuous clinical use for people with tetraplegia. My advisor, Dr. Leigh Hochberg at <a href="https://www.braingate.org/">BrainGate</a>, taught me how to solve problems from first principles with a human-centric lens, and how to deliver impactful presentations—without forgetting to crack a few jokes along the way.
+I joined <a href="https://www.tacit.ai" target="_blank" rel="noopener">Tacit</a> as its first computational neuroscientist, shaping the future of silent speech technology. I work on multimodal ML model evaluation and everything data—from collection and quality control to analysis and visualization. My Ph.D. research focused on designing stable and reliable brain-computer interfaces for long-term continuous clinical use for people with tetraplegia. My advisor, Dr. Leigh Hochberg at <a href="https://www.braingate.org/">BrainGate</a>, taught me how to solve problems from first principles with a human-centric lens, and how to deliver impactful presentations—without forgetting to crack a few jokes along the way.
 
 Prior to Brown, I completed both my undergraduate and master's degrees at USC, majoring in EE and BME. I researched BioMEMS design for implantable devices and adaptive subspace identification for dynamic tracking in BCI.
 

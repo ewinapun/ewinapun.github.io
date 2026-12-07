@@ -3,9 +3,9 @@
 
   {% include head.html %}
   {% include scripts/mathjax.html %}
-  <body class="has-neural-bg">
+  <body class="has-neural-bg{% if page.wide %} is-wide-page{% endif %}">
 
-    <div id="neural-bg" aria-hidden="true"></div>
+    <div id="neural-bg" aria-hidden="true"{% if page.static_neural_bg %} data-static="true"{% endif %}></div>
 
     {% include header.html %}
 
@@ -20,7 +20,9 @@
 
     {% include hemline.html %}
 
+    {% unless page.no_neural_bg %}
     <script src="{{ '/assets/js/neural-bg.js' | prepend: site.baseurl | prepend: site.url }}"></script>
+    {% endunless %}
 
   </body>
 

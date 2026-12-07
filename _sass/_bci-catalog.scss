@@ -1,0 +1,1195 @@
+/* Full-bleed viewport layout for the Datasets page */
+body.is-wide-page .page-content {
+  padding: 52px 0 0;
+  min-height: 100vh;
+}
+
+body.is-wide-page .page-content > .wrapper {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 clamp(1.25rem, 4vw, 2.75rem);
+  margin: 0;
+}
+
+/* Hide the Jekyll page header only — not the catalog intro */
+body.is-wide-page .post > .post-header {
+  display: none;
+}
+
+/* Hide only the site chrome footer, not catalog notes */
+body.is-wide-page > footer {
+  display: none;
+}
+
+.bci-catalog {
+  position: relative;
+  margin: 0 0 0.35rem;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc((100dvh - 52px - 0.35rem) * 1.5);
+  min-height: calc((100vh - 52px - 0.35rem) * 1.5);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: transparent;
+}
+
+/* Center the type column like index `.wrapper`, without a 100vw breakout. */
+.bci-page-intro {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+}
+
+.bci-page-intro-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0.65rem 50px 0.85rem;
+}
+
+/* Match index title: Helvetica 100 / 42px / -1px tracking */
+.bci-page-intro .post-title {
+  font-family: Helvetica, sans-serif;
+  font-weight: 100;
+  font-size: 42px;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin: 0 0 10px;
+  color: rgba(255, 246, 240, 0.92);
+}
+
+.bci-page-lede {
+  margin: 0;
+  max-width: none;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 100;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 246, 240, 0.92);
+}
+
+.bci-page-lede strong {
+  color: rgba(240, 201, 168, 0.95);
+  font-weight: 100;
+}
+
+.bci-page-meta {
+  margin: 0.55rem 0 0;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 100;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: rgba(255, 246, 240, 0.62);
+}
+
+.bci-page-meta + .bci-page-meta {
+  margin-top: 0.28rem;
+}
+
+.bci-page-footer {
+  flex-shrink: 0;
+  margin: 1rem 0 0;
+  padding: 0.15rem 0.15rem 0;
+  background: transparent;
+}
+
+.bci-page-footer .bci-page-meta:first-child {
+  margin-top: 0;
+}
+
+.bci-page-updated {
+  color: rgba(255, 246, 240, 0.42);
+  font-style: italic;
+}
+
+.bci-page-email {
+  color: rgba(240, 201, 168, 0.92);
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 201, 168, 0.4);
+  text-underline-offset: 2px;
+}
+
+.bci-page-email:hover {
+  color: #fff;
+}
+
+.bci-page-download {
+  color: rgba(240, 201, 168, 0.95);
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 201, 168, 0.45);
+  text-underline-offset: 2px;
+  font-weight: 560;
+}
+
+.bci-page-download:hover {
+  color: #fff;
+}
+
+.bci-help-tip {
+  position: absolute;
+  z-index: 40;
+  max-width: min(280px, calc(100% - 1.5rem));
+  padding: 0.45rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 220, 190, 0.28);
+  background: rgba(18, 11, 14, 0.96);
+  color: rgba(255, 246, 240, 0.9);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.bci-help-tip[hidden] {
+  display: none;
+}
+
+.bci-suggest-panel {
+  flex-shrink: 0;
+  margin: 1.75rem 0 1rem;
+  padding: 0.75rem 0.95rem 0.8rem;
+  border: 1px solid rgba(255, 220, 190, 0.22);
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(22, 14, 18, 0.98), rgba(12, 8, 11, 0.96));
+  box-shadow: inset 0 1px 0 rgba(255, 220, 190, 0.06);
+}
+
+.bci-suggest-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+}
+
+.bci-suggest-copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  align-items: baseline;
+  color: rgba(255, 246, 240, 0.7);
+  font-size: 0.8rem;
+
+  strong {
+    color: rgba(240, 201, 168, 0.95);
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+.bci-suggest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.bci-suggest-toggle,
+.bci-suggest-submit {
+  appearance: none;
+  border: 1px solid rgba(255, 220, 190, 0.3);
+  background: rgba(240, 201, 168, 0.12);
+  color: rgba(255, 246, 240, 0.95);
+  padding: 0.28rem 0.7rem;
+  font-size: 0.76rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.bci-suggest-toggle:hover,
+.bci-suggest-submit:hover {
+  border-color: rgba(240, 201, 168, 0.6);
+  background: rgba(240, 201, 168, 0.2);
+}
+
+.bci-suggest-form {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 220, 190, 0.12);
+}
+
+.bci-suggest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem 0.65rem;
+}
+
+.bci-suggest-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(240, 201, 168, 0.72);
+}
+
+.bci-suggest-notes {
+  grid-column: 1 / -1;
+}
+
+.bci-suggest-grid input,
+.bci-suggest-grid textarea {
+  border: 1px solid rgba(255, 220, 190, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 246, 240, 0.95);
+  border-radius: 3px;
+  padding: 0.38rem 0.55rem;
+  font: inherit;
+  font-size: 0.8rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.bci-suggest-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.bci-suggest-status {
+  font-size: 0.72rem;
+  color: rgba(255, 246, 240, 0.55);
+}
+
+.bci-suggest-thanks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  align-items: baseline;
+  color: rgba(255, 246, 240, 0.72);
+  font-size: 0.82rem;
+  padding: 0.15rem 0;
+
+  strong {
+    color: rgba(240, 201, 168, 0.98);
+    font-size: 0.9rem;
+  }
+}
+
+.bci-suggest-thanks[hidden],
+.bci-suggest-row[hidden] {
+  display: none;
+}
+
+.bci-suggest-submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Split layout: Left Sidebar + Full-Page Brain Graph */
+.bci-workspace {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid rgba(255, 220, 190, 0.3);
+  border-radius: 6px;
+  background: rgba(8, 5, 8, 0.35);
+}
+
+.bci-catalog > .bci-workspace {
+  /* keep outer outline on the sidebar + plot block */
+}
+
+/* ---------- Left Sidebar Panel ---------- */
+.bci-sidebar {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 220, 190, 0.28);
+  background: rgba(10, 6, 9, 0.92);
+  height: 100%;
+  overflow: hidden;
+  box-shadow: inset -1px 0 0 rgba(255, 220, 190, 0.06);
+  outline: 1px solid rgba(255, 220, 190, 0.12);
+  outline-offset: -1px;
+}
+
+.bci-controls {
+  padding: 0.75rem 0.85rem 0.65rem;
+  border-bottom: 1px solid rgba(255, 220, 190, 0.22);
+  background: rgba(8, 5, 8, 0.65);
+  flex-shrink: 0;
+}
+
+.bci-search-row {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.bci-search-row input[type="search"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.42rem 0.62rem;
+  border: 1px solid rgba(255, 220, 190, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 246, 240, 0.95);
+  font-size: 0.84rem;
+  border-radius: 3px;
+}
+
+.bci-search-row input[type="search"]::placeholder {
+  color: rgba(255, 246, 240, 0.42);
+}
+
+.bci-clear {
+  padding: 0.36rem 0.6rem;
+  border: 1px solid rgba(255, 220, 190, 0.22);
+  background: transparent;
+  color: rgba(240, 201, 168, 0.95);
+  cursor: pointer;
+  font-size: 0.78rem;
+  border-radius: 3px;
+}
+
+.bci-clear:hover {
+  border-color: rgba(240, 201, 168, 0.55);
+}
+
+.bci-count {
+  font-size: 0.76rem;
+  color: rgba(255, 246, 240, 0.55);
+  white-space: nowrap;
+}
+
+.bci-filters-scroll {
+  max-height: 205px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.bci-filter-block {
+  margin-top: 0.48rem;
+  padding-top: 0.42rem;
+  border-top: 1px solid rgba(255, 220, 190, 0.1);
+}
+
+.bci-filter-block:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.bci-filter-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(240, 201, 168, 0.72);
+  margin-bottom: 0.24rem;
+}
+
+.bci-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.bci-chip,
+.bci-tag {
+  appearance: none;
+  border: 1px solid rgba(255, 220, 190, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 246, 240, 0.82);
+  padding: 0.15rem 0.42rem;
+  font-size: 0.71rem;
+  line-height: 1.3;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.bci-chip:hover,
+.bci-tag:hover {
+  border-color: rgba(240, 201, 168, 0.55);
+}
+
+.bci-chip.is-active,
+.bci-tag.is-active {
+  background: rgba(196, 165, 116, 0.25);
+  border-color: rgba(240, 201, 168, 0.72);
+  color: rgba(255, 246, 240, 0.98);
+}
+
+/* Scrollable dataset list inside left sidebar */
+.bci-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.7rem 0.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border-top: 1px solid rgba(255, 220, 190, 0.16);
+}
+
+.bci-card {
+  padding: 0.72rem 0.8rem;
+  border: 1px solid rgba(255, 220, 190, 0.22);
+  background: rgba(255, 255, 255, 0.022);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+}
+
+.bci-card:hover {
+  border-color: rgba(240, 201, 168, 0.48);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.bci-card.is-lab-mate {
+  border-color: rgba(240, 201, 168, 0.32);
+  background: rgba(240, 201, 168, 0.05);
+}
+
+.bci-card.is-selected {
+  border-color: rgba(240, 201, 168, 0.92);
+  background: rgba(240, 201, 168, 0.12);
+  box-shadow: 0 0 0 1px rgba(240, 201, 168, 0.38), 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.bci-card-top {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.bci-card-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 246, 240, 0.96);
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.bci-card-title:hover {
+  color: rgba(240, 201, 168, 0.98);
+  text-decoration: underline;
+}
+
+.bci-card-badges {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.22rem;
+}
+
+.bci-modality,
+.bci-species-badge,
+.bci-lab-badge,
+.bci-site-badge,
+.bci-card-tags .bci-tag {
+  appearance: none;
+  background: transparent;
+  font-family: inherit;
+  flex-shrink: 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  text-transform: none; /* keep original label case (sEEG, fMRI, reach-grasp, …) */
+  padding: 0.1rem 0.36rem;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.bci-modality {
+  color: rgba(255, 180, 79, 0.95);
+}
+
+.bci-species-badge {
+  cursor: pointer;
+}
+
+.bci-lab-badge {
+  color: rgba(240, 201, 168, 0.95);
+  cursor: pointer;
+}
+
+.bci-site-badge {
+  color: rgba(240, 201, 168, 0.78);
+}
+
+.bci-species-badge:hover,
+.bci-lab-badge:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.bci-card-species-row,
+.bci-card-lab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+  align-items: center;
+}
+
+.bci-card-species-row {
+  margin-top: 0.34rem;
+}
+
+.bci-card-lab-row {
+  margin-top: 0.22rem;
+}
+
+.bci-n {
+  font-size: 0.72rem;
+  color: rgba(255, 246, 240, 0.62);
+  line-height: 1.2;
+}
+
+.bci-anatomy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  align-items: center;
+  margin-bottom: 0.32rem;
+}
+
+.bci-anatomy-pill {
+  display: inline-block;
+  font-size: 0.69rem;
+  color: rgba(255, 246, 240, 0.68);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 220, 190, 0.24);
+  padding: 0.07rem 0.4rem;
+  border-radius: 3px;
+}
+
+.bci-papers-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  color: rgba(240, 201, 168, 0.9);
+  background: rgba(240, 201, 168, 0.08);
+  border: 1px solid rgba(240, 201, 168, 0.24);
+  padding: 0.07rem 0.4rem;
+  border-radius: 3px;
+}
+
+.bci-insight {
+  margin: 0.2rem 0 0.38rem;
+  font-size: 0.79rem;
+  line-height: 1.44;
+  color: rgba(255, 246, 240, 0.78);
+  font-style: italic;
+}
+
+.bci-scale,
+.bci-task,
+.bci-paper {
+  margin: 0.14rem 0;
+  font-size: 0.77rem;
+  color: rgba(255, 246, 240, 0.85);
+  line-height: 1.38;
+}
+
+.bci-paper a {
+  color: rgba(240, 201, 168, 0.95);
+}
+
+.bci-paper a.bci-data-link {
+  color: rgba(255, 220, 180, 0.88);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 220, 180, 0.35);
+  text-underline-offset: 2px;
+}
+
+.bci-paper a.bci-data-link:hover {
+  color: #fff;
+}
+
+.bci-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.26rem;
+  margin-top: 0.34rem;
+  margin-bottom: 0.28rem;
+}
+
+.bci-empty {
+  color: rgba(255, 246, 240, 0.55);
+  font-style: italic;
+  font-size: 0.85rem;
+  padding: 1rem 0.25rem;
+}
+
+/* ---------- Full-Page Brain Graph Panel (Right) ---------- */
+.bci-graph-panel {
+  height: 100%;
+  background:
+    linear-gradient(180deg, rgba(7, 4, 8, 0.28) 0%, rgba(7, 4, 8, 0.52) 100%),
+    radial-gradient(circle at 50% 46%, rgba(61, 28, 39, 0.18) 0%, rgba(7, 4, 6, 0.55) 78%),
+    url("/assets/img/bci_datasets/neural-bg-static.svg");
+  background-position: center, center, center;
+  background-size: cover, cover, cover;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  border-left: 1px solid rgba(255, 220, 190, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 190, 0.08);
+  outline: 1px solid rgba(255, 220, 190, 0.12);
+  outline-offset: -1px;
+}
+
+.bci-graph-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+}
+
+.bci-seg-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.bci-seg-label {
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 201, 168, 0.68);
+}
+
+.bci-seg {
+  display: inline-flex;
+  border: 1px solid rgba(255, 220, 190, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bci-graph-btn {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid rgba(255, 220, 190, 0.14);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 246, 240, 0.74);
+  padding: 0.22rem 0.52rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.bci-graph-btn:last-child {
+  border-right: 0;
+}
+
+.bci-graph-btn.is-standalone {
+  border: 1px solid rgba(255, 220, 190, 0.2);
+  border-radius: 4px;
+}
+
+.bci-graph-btn:hover,
+.bci-graph-btn.is-active {
+  background: rgba(240, 201, 168, 0.18);
+  color: rgba(255, 246, 240, 0.98);
+}
+
+/* Color-by + legend sit under the brain plot (not overlaid on it) */
+.bci-graph-legend-stack {
+  flex-shrink: 0;
+  margin: 0 0.45rem 0.45rem;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.35rem 0.5rem 0.4rem;
+  border: 1px solid rgba(255, 220, 190, 0.2);
+  border-radius: 6px;
+  background: rgba(8, 5, 8, 0.82);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.bci-graph-legend-stack .bci-graph-actions {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.bci-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  font-size: 0.71rem;
+  color: rgba(255, 246, 240, 0.76);
+  max-width: 100%;
+}
+
+.bci-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.12rem 0.32rem;
+  color: inherit;
+  font: inherit;
+  border-radius: 3px;
+}
+
+.bci-legend-item:hover {
+  color: #fff;
+  border-color: rgba(255, 220, 190, 0.22);
+}
+
+.bci-legend-item.is-active {
+  background: rgba(240, 201, 168, 0.18);
+  border-color: rgba(240, 201, 168, 0.5);
+  color: #fff;
+}
+
+.bci-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.bci-legend-meta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.bci-legend-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: rgba(255, 246, 240, 0.58);
+  font-size: 0.71rem;
+}
+
+.bci-size-sm,
+.bci-size-lg {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 246, 240, 0.55);
+  display: inline-block;
+}
+
+.bci-size-sm {
+  width: 4px;
+  height: 4px;
+}
+
+.bci-size-lg {
+  width: 8px;
+  height: 8px;
+}
+
+.bci-legend-edge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  color: rgba(240, 201, 168, 0.72);
+  font-size: 0.71rem;
+}
+
+.bci-legend-line {
+  width: 18px;
+  height: 2px;
+  background: rgba(240, 201, 168, 0.55);
+  display: inline-block;
+}
+
+/* Full-bleed SVG stage — fills remaining panel height above the legend */
+.bci-graph-stage {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.35rem 0.45rem 0.3rem;
+  border: 1px solid rgba(255, 220, 190, 0.2);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 0 0 1px rgba(0, 0, 0, 0.25);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04), transparent 56%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0));
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.bci-graph-stage.is-panning {
+  cursor: grabbing;
+}
+
+.bci-graph-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.bci-brain-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Greyed-out background brain mesh */
+.bci-mesh-edge {
+  stroke: rgba(205, 222, 255, 0.12);
+  stroke-width: 0.9;
+  pointer-events: none;
+}
+
+.bci-mesh-edge.is-outer {
+  stroke: rgba(205, 222, 255, 0.08);
+  stroke-dasharray: 2 4;
+}
+
+.bci-mesh-node {
+  fill: #cbd5e1;
+  pointer-events: none;
+}
+
+.brain-region-label {
+  fill: rgba(232, 240, 255, 0.6);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgba(8, 5, 8, 0.96);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.brain-depth-label {
+  fill: rgba(255, 199, 149, 0.68);
+  font-size: 9.75px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgba(8, 5, 8, 0.96);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* Lab edges */
+.bci-edge {
+  fill: none;
+  stroke: rgba(255, 214, 178, 0.5);
+  stroke-width: 1.55;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(255, 203, 154, 0.18));
+}
+
+.bci-edge.is-dim {
+  opacity: 0.22;
+}
+
+.bci-edge.is-highlighted {
+  stroke: rgba(255, 223, 194, 0.98);
+  stroke-width: 2.35;
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(255, 202, 148, 0.44));
+}
+
+/* Dataset nodes */
+.bci-node {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+/* Drop-shadow filters are expensive while viewBox is changing — pause during zoom/pan */
+.bci-graph-stage.is-interacting .bci-node-dot,
+.bci-graph-stage.is-interacting .bci-node-halo {
+  filter: none !important;
+  transition: none !important;
+}
+
+.bci-graph-stage.is-interacting .bci-node {
+  transition: none !important;
+}
+
+.bci-node.is-filtered-out {
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.bci-node.is-dim {
+  opacity: 0.28;
+}
+
+.bci-node-halo {
+  fill: rgba(255, 255, 255, 0.02);
+  stroke-width: 1;
+  opacity: 0.28;
+  transition: opacity 0.2s ease;
+}
+
+.bci-node.is-lab-mate .bci-node-halo {
+  opacity: 0.72;
+}
+
+.bci-node.is-selected .bci-node-halo,
+.bci-node:hover .bci-node-halo {
+  opacity: 1;
+  stroke-width: 1.4;
+}
+
+.bci-node-dot {
+  stroke: rgba(255, 249, 245, 0.7);
+  stroke-width: 0.7;
+  transition: fill 0.2s ease, stroke 0.18s ease, filter 0.18s ease;
+}
+
+.bci-node:hover .bci-node-dot,
+.bci-node.is-selected .bci-node-dot {
+  stroke: #fff;
+  stroke-width: 1.1;
+}
+
+.bci-node-label {
+  fill: rgba(255, 246, 240, 0.88);
+  font-size: 10.5px;
+  font-weight: 500;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgba(8, 5, 8, 0.9);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.bci-graph-stage.show-all-labels .bci-node:not(.is-filtered-out):not(.is-dim) .bci-node-label {
+  opacity: 1;
+}
+
+/* While one node is hovered/selected, hide every SVG label — details live in the tooltip only */
+.bci-graph-stage.has-node-focus .bci-node-label,
+.bci-node:hover .bci-node-label,
+.bci-node.is-selected .bci-node-label,
+.bci-node.is-lab-mate .bci-node-label {
+  opacity: 0 !important;
+}
+
+/* Floating tooltip inside graph — anchored next to the active node */
+.bci-tooltip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: min(360px, calc(100% - 24px));
+  padding: 0.62rem 0.84rem;
+  border: 1px solid rgba(240, 201, 168, 0.55);
+  background: rgba(8, 5, 8, 0.96);
+  backdrop-filter: blur(10px);
+  border-radius: 4px;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  z-index: 8;
+}
+
+.bci-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bci-tooltip-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(255, 246, 240, 0.98);
+  margin-bottom: 0.18rem;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.bci-tooltip-meta {
+  font-size: 0.74rem;
+  color: rgba(240, 201, 168, 0.9);
+  margin-bottom: 0.22rem;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.bci-tooltip-loc {
+  font-size: 0.72rem;
+  color: rgba(255, 246, 240, 0.62);
+  margin-bottom: 0.28rem;
+  line-height: 1.4;
+}
+
+.bci-tooltip-detail {
+  font-size: 0.72rem;
+  color: rgba(255, 246, 240, 0.78);
+  line-height: 1.4;
+  margin-top: 0.12rem;
+}
+
+.bci-tooltip-detail strong {
+  color: rgba(240, 201, 168, 0.92);
+  font-weight: 600;
+}
+
+/* Tablet / mid-width: keep left list sidebar + graph */
+@media (max-width: 980px) {
+  .bci-suggest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bci-suggest-panel {
+    margin: 0.65rem 0.7rem 1rem;
+  }
+
+  .bci-workspace {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .bci-labs {
+    max-height: 140px;
+  }
+}
+
+/* Phone only: stack map above a capped scrolling list */
+@media (max-width: 720px) {
+  .bci-catalog {
+    height: auto;
+    overflow: visible;
+  }
+
+  .bci-workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+
+  .bci-graph-panel {
+    order: 1;
+    height: 108vh;
+    min-height: 630px;
+    border-left: 0;
+    border-bottom: 1px solid rgba(255, 220, 190, 0.14);
+  }
+
+  .bci-sidebar {
+    order: 2;
+    height: auto;
+    max-height: none;
+    border-right: 0;
+    border-top: 0;
+    border-bottom: 0;
+    overflow: visible;
+  }
+
+  .bci-legend-meta {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .bci-list {
+    max-height: 48vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bci-controls {
+    padding: 0.9rem;
+  }
+
+  .bci-search-row {
+    gap: 0.5rem;
+  }
+
+  .bci-count {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .bci-filters-scroll {
+    max-height: 180px;
+  }
+
+  .bci-page-intro-inner {
+    padding: 0.45rem 20px 0.7rem;
+    max-width: none;
+  }
+
+  .bci-page-intro .post-title {
+    font-size: 32px;
+    font-weight: 100;
+  }
+
+  .bci-page-lede {
+    font-size: 16px;
+    font-weight: 100;
+  }
+
+  .bci-graph-legend-stack {
+    margin: 0 0.35rem 0.35rem;
+    padding: 0.3rem 0.4rem 0.34rem;
+    gap: 0.22rem;
+  }
+
+  .bci-graph-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .bci-seg-group {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .bci-legend {
+    gap: 0.22rem 0.4rem;
+    font-size: 0.66rem;
+  }
+
+  .bci-legend-item {
+    padding: 0.08rem 0.26rem;
+  }
+
+  .bci-card-title {
+    font-size: 0.84rem;
+  }
+}
