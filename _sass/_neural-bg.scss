@@ -9,6 +9,15 @@
   background: radial-gradient(circle at 50% 48%, #261618 0%, #110A0C 52%, #060405 100%);
 }
 
+/* Catalog / static pages: CSS backdrop only — skip the WebGL canvas cost */
+#neural-bg.is-static-bg {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(38, 22, 24, 0.92) 0%, rgba(17, 10, 12, 0.96) 52%, #060405 100%),
+    url("/assets/img/bci_datasets/neural-bg-static.svg");
+  background-position: center;
+  background-size: cover;
+}
+
 #neural-bg canvas {
   display: block;
   width: 100% !important;
@@ -21,8 +30,13 @@ body.has-neural-bg {
 }
 
 body.has-neural-bg .site-header {
-  background-color: rgba(12, 7, 9, 0.28);
+  background-color: rgba(12, 7, 9, 0.82);
   border-bottom: 1px solid rgba(255, 220, 190, 0.08);
+}
+
+/* Skip expensive header blur on the heavy catalog page */
+body.has-neural-bg:not(.is-wide-page) .site-header {
+  background-color: rgba(12, 7, 9, 0.28);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }

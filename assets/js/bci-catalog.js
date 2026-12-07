@@ -3234,9 +3234,10 @@
     const pts = [];
 
     // 1) Interior + cortical rim nodes inside the brain volume
-    const minDist = 24;
+    // Keep the mesh light — hundreds of SVG lines/circles make zoom/pan expensive.
+    const minDist = 30;
     let attempts = 0;
-    while (pts.length < 235 && attempts < 18000) {
+    while (pts.length < 110 && attempts < 14000) {
       attempts++;
       const x = 140 + rand() * 640;
       const y = 80 + rand() * 495;
@@ -3400,7 +3401,7 @@
     hoveredId: null,
     colorBy: "method",    // "method" | "species" | "task"
     labelMode: "hover",   // "hover" | "name" | "species" | "tags"
-    // SVG viewBox window into 880×620 brain space
+    // Visible window into 880×620 brain space (applied as world transform)
     view: { x: 0, y: 0, w: VIEW_W, h: VIEW_H },
   };
 
@@ -3504,18 +3505,22 @@
   }
 
   function buildBrainSVG() {
-    const meshEdgesMarkup = BRAIN_MESH.edges
-      .map(
-        (e) =>
-          `<line class="bci-mesh-edge${e.outer ? " is-outer" : ""}" x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" />`
-      )
-      .join("");
+    // One path per edge class beats hundreds of <line> elements during transform updates
+    const innerEdgeD = [];
+    const outerEdgeD = [];
+    for (let i = 0; i < BRAIN_MESH.edges.length; i++) {
+      const e = BRAIN_MESH.edges[i];
+      const seg = `M${e.x1} ${e.y1}L${e.x2} ${e.y2}`;
+      if (e.outer) outerEdgeD.push(seg);
+      else innerEdgeD.push(seg);
+    }
 
-    const meshNodesMarkup = BRAIN_MESH.pts
-      .map(
-        (p) =>
-          `<circle class="bci-mesh-node" cx="${p.x}" cy="${p.y}" r="${p.r}" fill-opacity="${p.op}" />`
-      )
+    // Circles as path arcs — one paint for all mesh nodes
+    const meshNodesD = BRAIN_MESH.pts
+      .map((p) => {
+        const r = p.r;
+        return `M${(p.x - r).toFixed(1)} ${p.y.toFixed(1)}a${r} ${r} 0 1 0 ${(r * 2).toFixed(2)} 0a${r} ${r} 0 1 0 ${(-r * 2).toFixed(2)} 0`;
+      })
       .join("");
 
     const edgesMarkup = LAB_EDGES.map(
@@ -3548,31 +3553,35 @@
           </radialGradient>
         </defs>
 
-        <!-- Greyed-out background neural graph forming the brain shape -->
-        <g class="bci-mesh-layer" aria-hidden="true">
-          ${meshEdgesMarkup}
-          ${meshNodesMarkup}
-        </g>
+        <!-- World group: zoom/pan via one transform (fixed viewBox stays cheap) -->
+        <g class="bci-world" data-bci-world>
+          <!-- Greyed-out background neural graph forming the brain shape -->
+          <g class="bci-mesh-layer" aria-hidden="true">
+            <path class="bci-mesh-edge" d="${innerEdgeD.join("")}" />
+            <path class="bci-mesh-edge is-outer" d="${outerEdgeD.join("")}" />
+            <path class="bci-mesh-nodes" d="${meshNodesD}" fill-opacity="0.18" />
+          </g>
 
-        <!-- Subtle deep-subcortical glow for DBS orientation -->
-        <ellipse cx="446" cy="318" rx="74" ry="42" fill="url(#subcorticalGlow)" pointer-events="none" />
+          <!-- Subtle deep-subcortical glow for DBS orientation -->
+          <ellipse cx="446" cy="318" rx="74" ry="42" fill="url(#subcorticalGlow)" pointer-events="none" />
 
-        <!-- Same-lab edges layer -->
-        <g class="bci-edges-layer">${edgesMarkup}</g>
+          <!-- Same-lab edges layer -->
+          <g class="bci-edges-layer">${edgesMarkup}</g>
 
-        <!-- Dataset nodes layer (sized by published paper count) -->
-        <g class="bci-nodes-layer">${nodesMarkup}</g>
+          <!-- Dataset nodes layer (sized by published paper count) -->
+          <g class="bci-nodes-layer">${nodesMarkup}</g>
 
-        <!-- Anatomical labels overlay -->
-        <g class="bci-anatomy-layer" aria-hidden="true">
-          <text class="brain-region-label" x="234" y="218">Frontal / DMFC</text>
-          <text class="brain-region-label" x="410" y="118" text-anchor="middle">Motor (M1 / PMd)</text>
-          <text class="brain-region-label" x="542" y="160">S1 / PPC</text>
-          <text class="brain-region-label" x="658" y="246">Visual</text>
-          <text class="brain-region-label" x="210" y="318">Broca / IFG</text>
-          <text class="brain-depth-label" x="446" y="366" text-anchor="middle">Deep Subcortical (STN / Thalamus)</text>
-          <text class="brain-region-label" x="366" y="432">Temporal / MTL</text>
-          <text class="brain-region-label" x="580" y="476">Cerebellum</text>
+          <!-- Anatomical labels overlay -->
+          <g class="bci-anatomy-layer" aria-hidden="true">
+            <text class="brain-region-label" x="234" y="218">Frontal / DMFC</text>
+            <text class="brain-region-label" x="410" y="118" text-anchor="middle">Motor (M1 / PMd)</text>
+            <text class="brain-region-label" x="542" y="160">S1 / PPC</text>
+            <text class="brain-region-label" x="658" y="246">Visual</text>
+            <text class="brain-region-label" x="210" y="318">Broca / IFG</text>
+            <text class="brain-depth-label" x="446" y="366" text-anchor="middle">Deep Subcortical (STN / Thalamus)</text>
+            <text class="brain-region-label" x="366" y="432">Temporal / MTL</text>
+            <text class="brain-region-label" x="580" y="476">Cerebellum</text>
+          </g>
         </g>
       </svg>
     `;
@@ -3590,12 +3599,30 @@
   let viewAnim = null;
 
   let zoomChromeEls = null;
+  let svgEl = null;
+  let worldEl = null;
+  let mapInteracting = false;
 
-  function applyViewBoxOnly(root) {
-    const svg = root.querySelector(".bci-brain-svg");
-    if (!svg) return;
+  function invalidateViewEls() {
+    svgEl = null;
+    worldEl = null;
+  }
+
+  function ensureViewEls(root) {
+    if (!svgEl) svgEl = root.querySelector(".bci-brain-svg");
+    if (!worldEl) worldEl = root.querySelector("[data-bci-world]");
+    return Boolean(svgEl && worldEl);
+  }
+
+  // Fixed viewBox + one world transform — avoids SVG re-layout of every child on zoom/pan
+  function applyWorldTransform(root) {
+    if (!ensureViewEls(root)) return;
     const v = state.view;
-    svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`);
+    const s = VIEW_W / v.w;
+    worldEl.setAttribute(
+      "transform",
+      `translate(${(-v.x * s).toFixed(2)} ${(-v.y * s).toFixed(2)}) scale(${s.toFixed(4)})`
+    );
   }
 
   function applyZoomChrome(root) {
@@ -3619,15 +3646,18 @@
   function applyView(root, opts) {
     const syncSizes = !opts || opts.syncSizes !== false;
     const syncChrome = !opts || opts.syncChrome !== false;
-    applyViewBoxOnly(root);
+    applyWorldTransform(root);
     if (syncChrome) applyZoomChrome(root);
-    if (syncSizes) syncNodeSizes(root);
+    // Counter-scaling every node mid-gesture is the main zoom hitch — defer until idle
+    if (syncSizes && !mapInteracting) syncNodeSizes(root);
   }
 
   function cancelViewAnim() {
     if (viewAnim) {
       cancelAnimationFrame(viewAnim);
       viewAnim = null;
+      // Animated zooms set this; clear so the next idle sync can counter-scale nodes
+      mapInteracting = false;
     }
   }
 
@@ -3638,10 +3668,14 @@
     cancelViewAnim();
     if (dur <= 0) {
       state.view = to;
+      mapInteracting = false;
       applyView(root);
       updateGraphStates(root, DATA.filter(matches));
       return;
     }
+    mapInteracting = true;
+    const stage = root.querySelector("[data-bci-graph-stage]");
+    if (stage) stage.classList.add("is-interacting");
     const t0 = performance.now();
     const tick = (now) => {
       const t = Math.min(1, (now - t0) / dur);
@@ -3652,13 +3686,15 @@
         w: from.w + (to.w - from.w) * e,
         h: from.h + (to.h - from.h) * e,
       };
-      applyView(root);
+      applyView(root, { syncSizes: false, syncChrome: t >= 1 });
       if (t < 1) {
         viewAnim = requestAnimationFrame(tick);
       } else {
         state.view = to;
-        applyView(root);
         viewAnim = null;
+        mapInteracting = false;
+        if (stage) stage.classList.remove("is-interacting");
+        applyView(root);
         updateGraphStates(root, DATA.filter(matches));
       }
     };
@@ -3717,9 +3753,12 @@
       return { x: state.view.x + state.view.w / 2, y: state.view.y + state.view.h / 2 };
     }
     const v = state.view;
+    const s = VIEW_W / v.w;
+    const sx = ((clientX - rect.left) / rect.width) * VIEW_W;
+    const sy = ((clientY - rect.top) / rect.height) * VIEW_H;
     return {
-      x: v.x + ((clientX - rect.left) / rect.width) * v.w,
-      y: v.y + ((clientY - rect.top) / rect.height) * v.h,
+      x: sx / s + v.x,
+      y: sy / s + v.y,
     };
   }
 
@@ -3901,12 +3940,10 @@
         if (dot) {
           dot.setAttribute("r", r);
           dot.setAttribute("fill", color);
-          dot.style.filter = `drop-shadow(0 0 3.5px ${color}) drop-shadow(0 0 7px ${color}66)`;
         }
         if (halo) {
           halo.setAttribute("r", haloR);
           halo.setAttribute("stroke", color);
-          halo.style.filter = `drop-shadow(0 0 5px ${color}aa)`;
         }
         if (label) {
           label.textContent = getNodeLabel(d);
@@ -4443,22 +4480,28 @@
       }
     });
 
-    // Map zoom / pan — coalesce wheel to one update per frame
+    // Map zoom / pan — one world transform write per frame
     const stage = root.querySelector("[data-bci-graph-stage]");
     let wheelRaf = 0;
     let wheelPending = null;
+    let panRaf = 0;
+    let panDx = 0;
+    let panDy = 0;
     let chromeRaf = 0;
     let interactTimer = 0;
 
     function setMapInteracting(on) {
       if (!stage) return;
-      stage.classList.toggle("is-interacting", on);
       if (on) {
+        mapInteracting = true;
+        stage.classList.add("is-interacting");
         clearTimeout(interactTimer);
         interactTimer = setTimeout(() => {
+          mapInteracting = false;
           stage.classList.remove("is-interacting");
           applyZoomChrome(root);
-        }, 140);
+          syncNodeSizes(root);
+        }, 120);
       }
     }
 
@@ -4476,19 +4519,42 @@
       }
     }
 
+    function flushPan() {
+      panRaf = 0;
+      if (!ensureViewEls(root) || (!panDx && !panDy)) {
+        panDx = 0;
+        panDy = 0;
+        return;
+      }
+      const svgRect = svgEl.getBoundingClientRect();
+      if (!svgRect.width || !svgRect.height) {
+        panDx = 0;
+        panDy = 0;
+        return;
+      }
+      state.view = clampView({
+        x: state.view.x - (panDx * state.view.w) / svgRect.width,
+        y: state.view.y - (panDy * state.view.h) / svgRect.height,
+        w: state.view.w,
+        h: state.view.h,
+      });
+      panDx = 0;
+      panDy = 0;
+      applyView(root, { syncSizes: false, syncChrome: false });
+    }
+
     if (stage) {
       stage.addEventListener(
         "wheel",
         (e) => {
           if (e.target.closest("[data-bci-graph-overlay]")) return;
           e.preventDefault();
-          const svg = root.querySelector(".bci-brain-svg");
-          if (!svg) return;
-          const pt = clientToSvg(svg, e.clientX, e.clientY);
-          // Trackpad-friendly continuous zoom; slightly snappier than before
+          if (!ensureViewEls(root)) return;
+          const pt = clientToSvg(svgEl, e.clientX, e.clientY);
+          // Trackpad-friendly continuous zoom
           const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 40 : 1;
           const dy = e.deltaY * unit;
-          const factor = Math.exp(-dy * 0.0026);
+          const factor = Math.exp(-dy * 0.0028);
           if (wheelPending) {
             wheelPending.factor *= factor;
             wheelPending.x = pt.x;
@@ -4517,6 +4583,8 @@
         pan.lastX = e.clientX;
         pan.lastY = e.clientY;
         pan.pointerId = e.pointerId;
+        panDx = 0;
+        panDy = 0;
         stage.classList.add("is-panning");
         setMapInteracting(true);
         try {
@@ -4526,29 +4594,24 @@
 
       stage.addEventListener("pointermove", (e) => {
         if (!pan.active) return;
-        const svg = root.querySelector(".bci-brain-svg");
-        if (!svg) return;
         const dx = e.clientX - pan.lastX;
         const dy = e.clientY - pan.lastY;
         if (!pan.suppressClick && Math.hypot(dx, dy) < 4) return;
         pan.suppressClick = true;
         pan.lastX = e.clientX;
         pan.lastY = e.clientY;
-        const svgRect = svg.getBoundingClientRect();
-        if (!svgRect.width || !svgRect.height) return;
-        state.view = clampView({
-          x: state.view.x - (dx * state.view.w) / svgRect.width,
-          y: state.view.y - (dy * state.view.h) / svgRect.height,
-          w: state.view.w,
-          h: state.view.h,
-        });
+        panDx += dx;
+        panDy += dy;
         setMapInteracting(true);
-        // Pan does not change zoom — skip node resizes / chrome churn
-        applyView(root, { syncSizes: false, syncChrome: false });
+        if (!panRaf) panRaf = requestAnimationFrame(flushPan);
       });
 
       const endPan = () => {
         if (!pan.active) return;
+        if (panRaf) {
+          cancelAnimationFrame(panRaf);
+          flushPan();
+        }
         if (pan.pointerId != null) {
           try {
             stage.releasePointerCapture(pan.pointerId);
@@ -4565,6 +4628,7 @@
 
     sync(root);
     invalidateNodeScaleCache();
+    invalidateViewEls();
     zoomChromeEls = null;
     applyView(root);
   }

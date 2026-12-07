@@ -717,8 +717,7 @@ body.is-wide-page > footer {
   padding: 0.35rem 0.5rem 0.4rem;
   border: 1px solid rgba(255, 220, 190, 0.2);
   border-radius: 6px;
-  background: rgba(8, 5, 8, 0.82);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 5, 8, 0.92);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
 }
 
@@ -847,6 +846,7 @@ body.is-wide-page > footer {
   overflow: hidden;
   cursor: grab;
   touch-action: none;
+  contain: layout paint;
 }
 
 .bci-graph-stage.is-panning {
@@ -864,8 +864,18 @@ body.is-wide-page > footer {
   height: 100%;
 }
 
-/* Greyed-out background brain mesh */
+.bci-world {
+  transform-origin: 0 0;
+  will-change: auto;
+}
+
+.bci-graph-stage.is-interacting .bci-world {
+  will-change: transform;
+}
+
+/* Greyed-out background brain mesh (single paths — cheaper than hundreds of lines) */
 .bci-mesh-edge {
+  fill: none;
   stroke: rgba(205, 222, 255, 0.12);
   stroke-width: 0.9;
   pointer-events: none;
@@ -876,7 +886,7 @@ body.is-wide-page > footer {
   stroke-dasharray: 2 4;
 }
 
-.bci-mesh-node {
+.bci-mesh-nodes {
   fill: #cbd5e1;
   pointer-events: none;
 }
@@ -906,14 +916,13 @@ body.is-wide-page > footer {
   stroke-linejoin: round;
 }
 
-/* Lab edges */
+/* Lab edges — no SVG filters (drop-shadow forces expensive per-frame rasterization) */
 .bci-edge {
   fill: none;
   stroke: rgba(255, 214, 178, 0.5);
   stroke-width: 1.55;
   transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
   pointer-events: none;
-  filter: drop-shadow(0 0 5px rgba(255, 203, 154, 0.18));
 }
 
 .bci-edge.is-dim {
@@ -924,7 +933,6 @@ body.is-wide-page > footer {
   stroke: rgba(255, 223, 194, 0.98);
   stroke-width: 2.35;
   opacity: 1;
-  filter: drop-shadow(0 0 10px rgba(255, 202, 148, 0.44));
 }
 
 /* Dataset nodes */
@@ -933,14 +941,10 @@ body.is-wide-page > footer {
   transition: opacity 0.2s ease;
 }
 
-/* Drop-shadow filters are expensive while viewBox is changing — pause during zoom/pan */
+.bci-graph-stage.is-interacting .bci-node,
+.bci-graph-stage.is-interacting .bci-edge,
 .bci-graph-stage.is-interacting .bci-node-dot,
 .bci-graph-stage.is-interacting .bci-node-halo {
-  filter: none !important;
-  transition: none !important;
-}
-
-.bci-graph-stage.is-interacting .bci-node {
   transition: none !important;
 }
 
@@ -973,7 +977,7 @@ body.is-wide-page > footer {
 .bci-node-dot {
   stroke: rgba(255, 249, 245, 0.7);
   stroke-width: 0.7;
-  transition: fill 0.2s ease, stroke 0.18s ease, filter 0.18s ease;
+  transition: fill 0.2s ease, stroke 0.18s ease;
 }
 
 .bci-node:hover .bci-node-dot,
@@ -1015,8 +1019,7 @@ body.is-wide-page > footer {
   max-width: min(360px, calc(100% - 24px));
   padding: 0.62rem 0.84rem;
   border: 1px solid rgba(240, 201, 168, 0.55);
-  background: rgba(8, 5, 8, 0.96);
-  backdrop-filter: blur(10px);
+  background: rgba(8, 5, 8, 0.97);
   border-radius: 4px;
   box-shadow:
     0 10px 28px rgba(0, 0, 0, 0.45),

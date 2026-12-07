@@ -458,6 +458,13 @@
     requestAnimationFrame(frame);
   }
 
+  // Static pages (e.g. dataset catalog): CSS backdrop only — no Three.js / WebGL.
+  var host = document.getElementById("neural-bg");
+  if (host && host.getAttribute("data-static") === "true") {
+    host.classList.add("is-static-bg");
+    return;
+  }
+
   loadScript(THREE_CDN).then(init).catch(function (err) {
     console.warn("Neural background failed to load", err);
   });
