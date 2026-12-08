@@ -4421,6 +4421,8 @@
     });
 
     const pan = { active: false, suppressClick: false, lastX: 0, lastY: 0, pointerId: null };
+    const activePointers = new Map(); // pointerId -> { x, y }
+    const pinch = { active: false, lastDist: 0, lastMidX: 0, lastMidY: 0 };
 
     function clearSelectionAndReset() {
       state.selectedId = null;
@@ -4542,13 +4544,15 @@
       }
     });
 
-    // Map zoom / pan — one world transform write per frame
+    // Map zoom / pan — one world transform write per frame (+ pinch on touch)
     const stage = root.querySelector("[data-bci-graph-stage]");
     let wheelRaf = 0;
     let wheelPending = null;
     let panRaf = 0;
     let panDx = 0;
     let panDy = 0;
+    let pinchRaf = 0;
+    let pinchPending = null; // { factor, x, y, dx, dy }
     let chromeRaf = 0;
     let interactTimer = 0;
 
@@ -4567,18 +4571,21 @@
       }
     }
 
+    function scheduleChrome() {
+      if (chromeRaf) return;
+      chromeRaf = requestAnimationFrame(() => {
+        chromeRaf = 0;
+        applyZoomChrome(root);
+      });
+    }
+
     function flushWheelZoom() {
       wheelRaf = 0;
       const pending = wheelPending;
       wheelPending = null;
       if (!pending) return;
       zoomAt(root, pending.factor, pending.x, pending.y, 0);
-      if (!chromeRaf) {
-        chromeRaf = requestAnimationFrame(() => {
-          chromeRaf = 0;
-          applyZoomChrome(root);
-        });
-      }
+      scheduleChrome();
     }
 
     function flushPan() {
@@ -4603,6 +4610,78 @@
       panDx = 0;
       panDy = 0;
       applyView(root, { syncSizes: false, syncChrome: false });
+    }
+
+    function flushPinch() {
+      pinchRaf = 0;
+      const pending = pinchPending;
+      pinchPending = null;
+      if (!pending || !ensureViewEls(root)) return;
+      if (pending.factor && pending.factor !== 1) {
+        zoomAt(root, pending.factor, pending.x, pending.y, 0);
+      }
+      if (pending.dx || pending.dy) {
+        const svgRect = svgEl.getBoundingClientRect();
+        if (svgRect.width && svgRect.height) {
+          state.view = clampView({
+            x: state.view.x - (pending.dx * state.view.w) / svgRect.width,
+            y: state.view.y - (pending.dy * state.view.h) / svgRect.height,
+            w: state.view.w,
+            h: state.view.h,
+          });
+          applyView(root, { syncSizes: false, syncChrome: false });
+        }
+      }
+      scheduleChrome();
+    }
+
+    function pinchGeometry() {
+      if (activePointers.size < 2) return null;
+      const pts = Array.from(activePointers.values());
+      const a = pts[0];
+      const b = pts[1];
+      return {
+        dist: Math.hypot(a.x - b.x, a.y - b.y),
+        midX: (a.x + b.x) / 2,
+        midY: (a.y + b.y) / 2,
+      };
+    }
+
+    function beginPinch() {
+      const g = pinchGeometry();
+      if (!g || g.dist < 8) return;
+      cancelViewAnim();
+      pan.active = false;
+      pan.pointerId = null;
+      panDx = 0;
+      panDy = 0;
+      stage.classList.remove("is-panning");
+      pinch.active = true;
+      pinch.lastDist = g.dist;
+      pinch.lastMidX = g.midX;
+      pinch.lastMidY = g.midY;
+      pan.suppressClick = true;
+      setMapInteracting(true);
+    }
+
+    function endPinch() {
+      pinch.active = false;
+      pinch.lastDist = 0;
+      if (pinchRaf) {
+        cancelAnimationFrame(pinchRaf);
+        flushPinch();
+      }
+    }
+
+    function stopOneFingerPan() {
+      if (!pan.active) return;
+      if (panRaf) {
+        cancelAnimationFrame(panRaf);
+        flushPan();
+      }
+      pan.active = false;
+      pan.pointerId = null;
+      stage.classList.remove("is-panning");
     }
 
     if (stage) {
@@ -4630,15 +4709,33 @@
         { passive: false }
       );
 
+      // Block Safari page-pinch on the map so our handler owns the gesture
+      ["gesturestart", "gesturechange", "gestureend"].forEach((type) => {
+        stage.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+      });
+
       stage.addEventListener("pointerdown", (e) => {
-        if (e.button !== 0) return;
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        if (e.target.closest("[data-bci-graph-overlay]")) return;
+
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try {
+          stage.setPointerCapture(e.pointerId);
+        } catch (_) {}
+
+        if (activePointers.size >= 2) {
+          beginPinch();
+          return;
+        }
+
+        // One finger on a node → let click select; don't start a pan
         if (
           e.target.closest(".bci-node") ||
-          e.target.closest(".bci-tooltip") ||
-          e.target.closest("[data-bci-graph-overlay]")
+          e.target.closest(".bci-tooltip")
         ) {
           return;
         }
+
         cancelViewAnim();
         pan.active = true;
         pan.suppressClick = false;
@@ -4649,13 +4746,42 @@
         panDy = 0;
         stage.classList.add("is-panning");
         setMapInteracting(true);
-        try {
-          stage.setPointerCapture(e.pointerId);
-        } catch (_) {}
       });
 
       stage.addEventListener("pointermove", (e) => {
-        if (!pan.active) return;
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size >= 2) {
+          if (!pinch.active) beginPinch();
+          const g = pinchGeometry();
+          if (!g || !pinch.active || pinch.lastDist < 8) return;
+          if (!ensureViewEls(root)) return;
+
+          const factor = g.dist / pinch.lastDist;
+          const pt = clientToSvg(svgEl, pinch.lastMidX, pinch.lastMidY);
+          const dx = g.midX - pinch.lastMidX;
+          const dy = g.midY - pinch.lastMidY;
+          pinch.lastDist = g.dist;
+          pinch.lastMidX = g.midX;
+          pinch.lastMidY = g.midY;
+          pan.suppressClick = true;
+
+          if (pinchPending) {
+            pinchPending.factor *= factor;
+            pinchPending.x = pt.x;
+            pinchPending.y = pt.y;
+            pinchPending.dx += dx;
+            pinchPending.dy += dy;
+          } else {
+            pinchPending = { factor, x: pt.x, y: pt.y, dx, dy };
+          }
+          setMapInteracting(true);
+          if (!pinchRaf) pinchRaf = requestAnimationFrame(flushPinch);
+          return;
+        }
+
+        if (!pan.active || e.pointerId !== pan.pointerId) return;
         const dx = e.clientX - pan.lastX;
         const dy = e.clientY - pan.lastY;
         if (!pan.suppressClick && Math.hypot(dx, dy) < 4) return;
@@ -4668,24 +4794,42 @@
         if (!panRaf) panRaf = requestAnimationFrame(flushPan);
       });
 
-      const endPan = () => {
-        if (!pan.active) return;
-        if (panRaf) {
-          cancelAnimationFrame(panRaf);
-          flushPan();
+      const endPointer = (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.delete(e.pointerId);
+        try {
+          stage.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+
+        if (activePointers.size < 2 && pinch.active) {
+          endPinch();
         }
-        if (pan.pointerId != null) {
-          try {
-            stage.releasePointerCapture(pan.pointerId);
-          } catch (_) {}
+
+        if (e.pointerId === pan.pointerId) {
+          stopOneFingerPan();
         }
-        pan.active = false;
-        pan.pointerId = null;
-        stage.classList.remove("is-panning");
-        setMapInteracting(true);
+
+        // Resume one-finger pan with the remaining finger (after pinch)
+        if (activePointers.size === 1 && !pinch.active) {
+          const [remainId, remain] = activePointers.entries().next().value;
+          pan.active = true;
+          pan.pointerId = remainId;
+          pan.lastX = remain.x;
+          pan.lastY = remain.y;
+          panDx = 0;
+          panDy = 0;
+          stage.classList.add("is-panning");
+          setMapInteracting(true);
+        }
+
+        if (activePointers.size === 0) {
+          stopOneFingerPan();
+          endPinch();
+          setMapInteracting(true);
+        }
       };
-      stage.addEventListener("pointerup", endPan);
-      stage.addEventListener("pointercancel", endPan);
+      stage.addEventListener("pointerup", endPointer);
+      stage.addEventListener("pointercancel", endPointer);
     }
 
     sync(root);
