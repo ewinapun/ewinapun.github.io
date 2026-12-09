@@ -3906,7 +3906,8 @@
       .join("");
   }
 
-  function updateGraphStates(root, filtered) {
+  function updateGraphStates(root, filtered, opts) {
+    const hoverOnly = Boolean(opts && opts.hoverOnly);
     const visibleIds = new Set(filtered.map((d) => d.id));
     const focusId = state.hoveredId || state.selectedId;
     const focusNode = focusId ? DATA.find((d) => d.id === focusId) : null;
@@ -3928,7 +3929,8 @@
       el.classList.toggle("is-lab-mate", isLabMate);
       el.classList.toggle("is-dim", isDim);
 
-      if (d) {
+      // Hover path only needs class toggles — rewriting attrs every mouse move causes flicker
+      if (!hoverOnly && d) {
         const color = getNodeColor(d);
         const r = nodeRadius(d);
         const haloR = +(r + 2.4).toFixed(2);
@@ -4430,23 +4432,44 @@
       resetView(root);
     }
 
+    // Hover highlight: debounce leave + skip gaps between overlapping nodes (BrainGate cluster)
+    let hoverClearTimer = 0;
+    let hoverRaf = 0;
+    let hoverPendingId = undefined; // undefined = no pending; null = clear
+    function flushHover() {
+      hoverRaf = 0;
+      if (hoverPendingId === undefined) return;
+      const next = hoverPendingId;
+      hoverPendingId = undefined;
+      if (state.hoveredId === next) return;
+      state.hoveredId = next;
+      updateGraphStates(root, DATA.filter(matches), { hoverOnly: true });
+    }
+    function queueHover(id) {
+      clearTimeout(hoverClearTimer);
+      hoverPendingId = id;
+      if (!hoverRaf) hoverRaf = requestAnimationFrame(flushHover);
+    }
+
     root.addEventListener("mouseover", (e) => {
       const node = e.target.closest(".bci-node");
-      if (node) {
-        const id = node.getAttribute("data-node-id");
-        if (state.hoveredId !== id) {
-          state.hoveredId = id;
-          updateGraphStates(root, DATA.filter(matches));
-        }
-      }
+      if (!node) return;
+      queueHover(node.getAttribute("data-node-id"));
     });
 
     root.addEventListener("mouseout", (e) => {
       const node = e.target.closest(".bci-node");
-      if (node && !node.contains(e.relatedTarget)) {
-        state.hoveredId = null;
-        updateGraphStates(root, DATA.filter(matches));
+      if (!node || node.contains(e.relatedTarget)) return;
+      const toNode =
+        e.relatedTarget && e.relatedTarget.closest
+          ? e.relatedTarget.closest(".bci-node")
+          : null;
+      if (toNode && root.contains(toNode)) {
+        // Moving onto another node — let that mouseover win; don't flash clear
+        return;
       }
+      clearTimeout(hoverClearTimer);
+      hoverClearTimer = setTimeout(() => queueHover(null), 90);
     });
 
     root.addEventListener("click", (e) => {

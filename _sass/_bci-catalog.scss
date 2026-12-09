@@ -916,12 +916,11 @@ body.is-wide-page > footer {
   stroke-linejoin: round;
 }
 
-/* Lab edges — no SVG filters (drop-shadow forces expensive per-frame rasterization) */
+/* Lab edges — no SVG filters; no opacity transitions (hover thrash looked like flicker) */
 .bci-edge {
   fill: none;
   stroke: rgba(255, 214, 178, 0.5);
   stroke-width: 1.55;
-  transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
   pointer-events: none;
 }
 
@@ -935,10 +934,9 @@ body.is-wide-page > footer {
   opacity: 1;
 }
 
-/* Dataset nodes */
+/* Dataset nodes — instant opacity (animated dim/undim flickered on dense clusters) */
 .bci-node {
   cursor: pointer;
-  transition: opacity 0.2s ease;
 }
 
 /* Invisible larger tap target — helps on phones before zooming in */
@@ -968,7 +966,6 @@ body.is-wide-page > footer {
   fill: rgba(255, 255, 255, 0.02);
   stroke-width: 1;
   opacity: 0.28;
-  transition: opacity 0.2s ease;
 }
 
 .bci-node.is-lab-mate .bci-node-halo {
@@ -984,7 +981,6 @@ body.is-wide-page > footer {
 .bci-node-dot {
   stroke: rgba(255, 249, 245, 0.7);
   stroke-width: 0.7;
-  transition: fill 0.2s ease, stroke 0.18s ease;
 }
 
 .bci-node:hover .bci-node-dot,
@@ -1033,14 +1029,11 @@ body.is-wide-page > footer {
     inset 0 0 0 1px rgba(255, 255, 255, 0.04);
   pointer-events: none;
   opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.12s ease, transform 0.12s ease;
   z-index: 8;
 }
 
 .bci-tooltip.is-visible {
   opacity: 1;
-  transform: translateY(0);
 }
 
 .bci-tooltip-title {
