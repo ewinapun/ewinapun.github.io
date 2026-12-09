@@ -3833,7 +3833,14 @@
     const activeDataset = DATA.find((d) => d.id === state.selectedId);
     const activeLabs = activeDataset ? new Set(labsOf(activeDataset)) : null;
 
-    list.innerHTML = filtered
+    // Pin the selected dataset to the top so a graph click makes it "pop up" in the list
+    let ordered = filtered;
+    if (state.selectedId) {
+      const sel = filtered.find((d) => d.id === state.selectedId);
+      if (sel) ordered = [sel, ...filtered.filter((d) => d.id !== state.selectedId)];
+    }
+
+    list.innerHTML = ordered
       .map((d) => {
         const isSelected = d.id === state.selectedId;
         const isLabMate = !isSelected && activeLabs && labsOf(d).some((l) => activeLabs.has(l));
@@ -4117,29 +4124,27 @@
   }
 
   function scrollToCard(root, id) {
-    const card = root.querySelector(`[data-card-id="${CSS.escape(id)}"]`);
     const list = root.querySelector("[data-bci-list]");
-    if (!card) return;
+    const card = root.querySelector(`[data-card-id="${CSS.escape(id)}"]`);
+    if (!card || !list) return;
 
-    // Scroll within the sidebar list (not the whole page)
-    if (list) {
-      const listRect = list.getBoundingClientRect();
-      const cardRect = card.getBoundingClientRect();
-      const delta =
-        cardRect.top - listRect.top - (listRect.height - cardRect.height) / 2;
-      list.scrollTo({ top: Math.max(0, list.scrollTop + delta), behavior: "smooth" });
-    } else {
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
+    // Selected card is pinned to top — jump the list to the top and flash it
+    list.scrollTop = 0;
     card.classList.remove("is-scroll-flash");
-    // Retrigger CSS animation
     void card.offsetWidth;
     card.classList.add("is-scroll-flash");
     clearTimeout(scrollToCard._flashTimer);
     scrollToCard._flashTimer = setTimeout(() => {
       card.classList.remove("is-scroll-flash");
-    }, 1100);
+    }, 1200);
+  }
+
+  function revealCardInSidebar(root, id) {
+    if (!window.matchMedia("(min-width: 721px)").matches) return;
+    // Wait until the rebuilt list has laid out
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => scrollToCard(root, id));
+    });
   }
 
   function toggle(group, value) {
@@ -4521,10 +4526,8 @@
         if (deselecting) {
           resetView(root);
         } else {
-          // Laptop/desktop: scroll sidebar to the card. Phone: stay on the plot.
-          if (window.matchMedia("(min-width: 721px)").matches) {
-            requestAnimationFrame(() => scrollToCard(root, state.selectedId));
-          }
+          // Laptop/desktop: pin + flash the card at top of sidebar. Phone: stay on plot.
+          revealCardInSidebar(root, state.selectedId);
           focusNodeView(root, DATA_BY_ID[id]);
         }
         return;
