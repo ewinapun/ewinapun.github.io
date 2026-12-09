@@ -4515,20 +4515,29 @@
         return;
       }
 
-      const node = e.target.closest(".bci-node");
+      // Prefer the real target; if pointer-capture retargeted to the stage, hit-test
+      let node = e.target.closest(".bci-node");
+      if (!node && e.target.closest("[data-bci-graph-stage]")) {
+        const hit = document.elementsFromPoint(e.clientX, e.clientY);
+        for (let i = 0; i < hit.length; i++) {
+          const n = hit[i].closest && hit[i].closest(".bci-node");
+          if (n && root.contains(n)) {
+            node = n;
+            break;
+          }
+        }
+      }
       if (node) {
         const id = node.getAttribute("data-node-id");
         const deselecting = state.selectedId === id;
         state.selectedId = deselecting ? null : id;
+        state.hoveredId = null;
         const filtered = DATA.filter(matches);
         renderSidebarList(root, filtered);
         updateGraphStates(root, filtered);
-        if (deselecting) {
-          resetView(root);
-        } else {
-          // Laptop/desktop: pin + flash the card at top of sidebar. Phone: stay on plot.
+        if (!deselecting) {
+          // Desktop: pin card to top of sidebar. Keep current zoom (no auto reset/zoom).
           revealCardInSidebar(root, state.selectedId);
-          focusNodeView(root, DATA_BY_ID[id]);
         }
         return;
       }
@@ -4572,20 +4581,27 @@
         const id = card.getAttribute("data-card-id");
         const deselecting = state.selectedId === id;
         state.selectedId = deselecting ? null : id;
+        state.hoveredId = null;
         const filtered = DATA.filter(matches);
         renderSidebarList(root, filtered);
         updateGraphStates(root, filtered);
-        if (deselecting) resetView(root);
-        else focusNodeView(root, DATA_BY_ID[id]);
+        // Sidebar card click can still frame the node; keep zoom if deselecting
+        if (!deselecting) focusNodeView(root, DATA_BY_ID[id]);
         return;
       }
 
-      // Click empty map (or any non-control area of the graph stage) → back to overview
+      // Click empty map background only → clear selection (keep zoom as-is)
       if (
         e.target.closest("[data-bci-graph-stage]") &&
-        !e.target.closest("[data-bci-graph-overlay]")
+        !e.target.closest("[data-bci-graph-overlay]") &&
+        !e.target.closest(".bci-node")
       ) {
-        clearSelectionAndReset();
+        state.selectedId = null;
+        state.hoveredId = null;
+        const filtered = DATA.filter(matches);
+        renderSidebarList(root, filtered);
+        updateGraphStates(root, filtered);
+        // Do not reset zoom — user asked to keep the current view
       }
     });
 
@@ -4763,23 +4779,28 @@
         if (e.button !== 0 && e.pointerType === "mouse") return;
         if (e.target.closest("[data-bci-graph-overlay]")) return;
 
+        const onNode =
+          e.target.closest(".bci-node") || e.target.closest(".bci-tooltip");
+
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        try {
-          stage.setPointerCapture(e.pointerId);
-        } catch (_) {}
 
         if (activePointers.size >= 2) {
+          // Pinch needs capture; node taps must NOT capture or click retargets to stage
+          try {
+            stage.setPointerCapture(e.pointerId);
+          } catch (_) {}
           beginPinch();
           return;
         }
 
-        // One finger on a node → let click select; don't start a pan
-        if (
-          e.target.closest(".bci-node") ||
-          e.target.closest(".bci-tooltip")
-        ) {
+        // One finger on a node → let the real click hit the node (sidebar select)
+        if (onNode) {
           return;
         }
+
+        try {
+          stage.setPointerCapture(e.pointerId);
+        } catch (_) {}
 
         cancelViewAnim();
         pan.active = true;
