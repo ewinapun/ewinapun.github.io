@@ -3558,7 +3558,7 @@
           <g class="bci-mesh-layer" aria-hidden="true">
             <path class="bci-mesh-edge" d="${innerEdgeD.join("")}" />
             <path class="bci-mesh-edge is-outer" d="${outerEdgeD.join("")}" />
-            <path class="bci-mesh-nodes" d="${meshNodesD}" fill-opacity="0.18" />
+            <path class="bci-mesh-nodes" d="${meshNodesD}" fill-opacity="0.42" />
           </g>
 
           <!-- Subtle deep-subcortical glow for DBS orientation -->

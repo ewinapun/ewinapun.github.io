@@ -873,21 +873,21 @@ body.is-wide-page > footer {
   will-change: transform;
 }
 
-/* Greyed-out background brain mesh (single paths — cheaper than hundreds of lines) */
+/* Greyed-out background brain mesh — brighter so the silhouette reads as a brain */
 .bci-mesh-edge {
   fill: none;
-  stroke: rgba(205, 222, 255, 0.12);
-  stroke-width: 0.9;
+  stroke: rgba(220, 232, 255, 0.34);
+  stroke-width: 1.05;
   pointer-events: none;
 }
 
 .bci-mesh-edge.is-outer {
-  stroke: rgba(205, 222, 255, 0.08);
+  stroke: rgba(220, 232, 255, 0.2);
   stroke-dasharray: 2 4;
 }
 
 .bci-mesh-nodes {
-  fill: #cbd5e1;
+  fill: #e8eef8;
   pointer-events: none;
 }
 
@@ -1114,8 +1114,8 @@ body.is-wide-page > footer {
 
   .bci-graph-panel {
     order: 1;
-    height: 108vh;
-    min-height: 630px;
+    height: 54vh;
+    min-height: 320px;
     border-left: 0;
     border-bottom: 1px solid rgba(255, 220, 190, 0.14);
   }
