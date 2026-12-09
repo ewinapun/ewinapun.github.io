@@ -941,6 +941,13 @@ body.is-wide-page > footer {
   transition: opacity 0.2s ease;
 }
 
+/* Invisible larger tap target — helps on phones before zooming in */
+.bci-node-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+
 .bci-graph-stage.is-interacting .bci-node,
 .bci-graph-stage.is-interacting .bci-edge,
 .bci-graph-stage.is-interacting .bci-node-dot,

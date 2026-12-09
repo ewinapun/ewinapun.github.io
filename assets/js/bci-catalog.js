@@ -3140,18 +3140,17 @@
     return +((4.4 + Math.log10(p + 1) * 3.7) / 2).toFixed(2);
   }
 
-  // Keep on-screen node size roughly constant while zooming the anatomy
   function zoomScale() {
     return VIEW_W / (state.view.w || VIEW_W);
   }
 
-  // Cached node groups — avoid querySelectorAll + per-child updates on every wheel tick
+  // Cached node groups — used to reset transforms (no counter-scaling on zoom)
   let nodeScaleCache = null;
-  let lastNodeInvScale = null;
+  let nodesWorldSized = false;
 
   function invalidateNodeScaleCache() {
     nodeScaleCache = null;
-    lastNodeInvScale = null;
+    nodesWorldSized = false;
   }
 
   function ensureNodeScaleCache(root) {
@@ -3163,16 +3162,14 @@
     return nodeScaleCache;
   }
 
-  // One transform write per node (instead of rewriting r / halo / label / font-size)
+  // Keep nodes in world space so zooming in makes them larger / easier to tap
   function syncNodeSizes(root) {
-    const inv = 1 / zoomScale();
-    const s = +inv.toFixed(4);
-    if (lastNodeInvScale === s && nodeScaleCache) return;
-    lastNodeInvScale = s;
+    if (nodesWorldSized && nodeScaleCache) return;
+    nodesWorldSized = true;
     const nodes = ensureNodeScaleCache(root);
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
-      n.el.setAttribute("transform", `translate(${n.x}, ${n.y}) scale(${s})`);
+      n.el.setAttribute("transform", `translate(${n.x}, ${n.y})`);
     }
   }
 
@@ -3535,8 +3532,10 @@
       const shortName = d.name;
       const labelAnchor = d.x > 600 ? "end" : "start";
       const labelDx = d.x > 600 ? -(r + 4.5) : r + 4.5;
+      const hitR = Math.max(haloR + 6, 14);
       return `
         <g class="bci-node" data-node-id="${esc(d.id)}" data-lab="${esc(labsOf(d).join("|"))}" transform="translate(${d.x}, ${d.y})">
+          <circle class="bci-node-hit" r="${hitR}" />
           <circle class="bci-node-halo" r="${haloR}" stroke="${color}" />
           <circle class="bci-node-dot" r="${r}" fill="${color}" />
           <text class="bci-node-label" x="${labelDx}" y="3.5" text-anchor="${labelAnchor}">${esc(shortName)}</text>
@@ -3648,7 +3647,6 @@
     const syncChrome = !opts || opts.syncChrome !== false;
     applyWorldTransform(root);
     if (syncChrome) applyZoomChrome(root);
-    // Counter-scaling every node mid-gesture is the main zoom hitch — defer until idle
     if (syncSizes && !mapInteracting) syncNodeSizes(root);
   }
 
@@ -4025,9 +4023,8 @@
     const cssPerSvg = svgRect.width / VIEW_W;
     const nodeX = svgRect.left - stageRect.left + (node.x - v.x) * s * cssPerSvg;
     const nodeY = svgRect.top - stageRect.top + (node.y - v.y) * s * cssPerSvg;
-    // Counter-scaled nodes stay ~constant on screen; fall back if cache is cold
-    const inv = lastNodeInvScale != null ? lastNodeInvScale : 1 / s;
-    const r = Math.max(6, nodeRadius(node) * inv * s * cssPerSvg);
+    // Nodes scale with the world transform (grow when zoomed in)
+    const r = Math.max(6, nodeRadius(node) * s * cssPerSvg);
 
     tooltip.style.left = "0px";
     tooltip.style.top = "0px";
@@ -4482,7 +4479,10 @@
         if (deselecting) {
           resetView(root);
         } else {
-          scrollToCard(root, state.selectedId);
+          // Desktop: scroll the list to the card. Phone: stay on the plot.
+          if (window.matchMedia("(min-width: 721px)").matches) {
+            scrollToCard(root, state.selectedId);
+          }
           focusNodeView(root, DATA_BY_ID[id]);
         }
         return;
