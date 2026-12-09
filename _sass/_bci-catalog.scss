@@ -465,6 +465,22 @@ body.is-wide-page > footer {
   box-shadow: 0 0 0 1px rgba(240, 201, 168, 0.38), 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
+/* Brief flash when a graph click scrolls the sidebar to this card */
+.bci-card.is-scroll-flash {
+  animation: bci-card-flash 1s ease;
+}
+
+@keyframes bci-card-flash {
+  0% {
+    box-shadow: 0 0 0 2px rgba(240, 201, 168, 0.95), 0 0 28px rgba(240, 201, 168, 0.45);
+    background: rgba(240, 201, 168, 0.28);
+  }
+  100% {
+    box-shadow: 0 0 0 1px rgba(240, 201, 168, 0.38), 0 6px 20px rgba(0, 0, 0, 0.35);
+    background: rgba(240, 201, 168, 0.12);
+  }
+}
+
 .bci-card-top {
   display: flex;
   gap: 0.45rem;

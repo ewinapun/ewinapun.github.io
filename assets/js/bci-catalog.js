@@ -4118,9 +4118,28 @@
 
   function scrollToCard(root, id) {
     const card = root.querySelector(`[data-card-id="${CSS.escape(id)}"]`);
-    if (card) {
-      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const list = root.querySelector("[data-bci-list]");
+    if (!card) return;
+
+    // Scroll within the sidebar list (not the whole page)
+    if (list) {
+      const listRect = list.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const delta =
+        cardRect.top - listRect.top - (listRect.height - cardRect.height) / 2;
+      list.scrollTo({ top: Math.max(0, list.scrollTop + delta), behavior: "smooth" });
+    } else {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
     }
+
+    card.classList.remove("is-scroll-flash");
+    // Retrigger CSS animation
+    void card.offsetWidth;
+    card.classList.add("is-scroll-flash");
+    clearTimeout(scrollToCard._flashTimer);
+    scrollToCard._flashTimer = setTimeout(() => {
+      card.classList.remove("is-scroll-flash");
+    }, 1100);
   }
 
   function toggle(group, value) {
@@ -4502,9 +4521,9 @@
         if (deselecting) {
           resetView(root);
         } else {
-          // Desktop: scroll the list to the card. Phone: stay on the plot.
+          // Laptop/desktop: scroll sidebar to the card. Phone: stay on the plot.
           if (window.matchMedia("(min-width: 721px)").matches) {
-            scrollToCard(root, state.selectedId);
+            requestAnimationFrame(() => scrollToCard(root, state.selectedId));
           }
           focusNodeView(root, DATA_BY_ID[id]);
         }
