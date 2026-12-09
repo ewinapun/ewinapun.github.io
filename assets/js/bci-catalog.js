@@ -57,7 +57,7 @@
     "x": 383,
     "y": 168,
     "insight": "Multi-site clinical iBCI: long-horizon array yield and cursor-decoding SNR across the first 14 BrainGate/BrainGate2 participants—emphasizes longevity and electrode count scaling over a single task design.",
-    "scale": "2,289 yield sessions; 729 closed-loop cursor sessions",
+    "scale": "2,289 yield sessions; 729 closed-loop cursor sessions; sessions typically ~2–5 h (≈2×/week)",
     "task": "Cursor control (Radial-8, grid, Fitts, variants); yield from all research sessions",
     "tags": ["cursor", "closed-loop", "chronic", "longitudinal"],
     "url": "https://doi.org/10.5061/dryad.x0k6djj1h",
