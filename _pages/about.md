@@ -14,9 +14,7 @@ news: true
 social: true
 ---
 
-My path started at USC, where I earned my bachelor's and master's degrees in EE and BME, designing BioMEMS for implantable devices and adaptive subspace identification for dynamic tracking in BCI.
-
-During my Ph.D. at Brown with <a href="https://www.braingate.org/" target="_blank" rel="noopener">BrainGate</a>, I built methods to keep intracortical brain-computer interfaces stable and reliable for long-term, at-home use by people with tetraplegia. From my advisor, Dr. Leigh Hochberg, I learned to solve problems from first principles with a human-centric lens, and to give a talk people remember—without forgetting to crack a few jokes along the way.
+My path into neurotech started at <a href="https://www.braingate.org/" target="_blank" rel="noopener">BrainGate</a>, where I built methods to keep intracortical brain-computer interfaces stable and reliable for long-term, at-home use by people with tetraplegia. From my mentor, Dr. Leigh Hochberg, I learned to solve problems from first principles with a human-centric lens, and to give a talk people remember—without forgetting to crack a few jokes along the way.
 
 Decoding what someone intends from their body's signals turned out to be a problem I couldn't put down. Today I'm the first computational neuroscientist at <a href="https://www.tacit.ai" target="_blank" rel="noopener">Tacit</a>, where we're building silent speech technology—understanding what people mean to say without them saying it aloud. I evaluate our multimodal ML models and own the data end to end: collection, quality control, analysis, and visualization.
 
