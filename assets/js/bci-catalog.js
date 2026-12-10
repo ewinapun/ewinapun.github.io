@@ -3892,73 +3892,77 @@
       .map((d) => {
         const isSelected = d.id === state.selectedId;
         const isLabMate = !isSelected && activeLabs && labsOf(d).some((l) => activeLabs.has(l));
-        const methods = methodsOf(d);
-        const species = speciesOf(d);
-        const labs = labsOf(d);
-        const modalityBadges = methods
-          .map((m) => {
-            const color = METHOD_COLORS[m] || "#f0c9a8";
-            return `<span class="bci-modality" style="color:${color}">${esc(m)}</span>`;
-          })
-          .join("");
-        const speciesBadges = species
-          .map((s) => {
-            const speciesColor = SPECIES_COLORS[s] || "#f0c9a8";
-            return `<button type="button" class="bci-species-badge" style="color:${speciesColor}" data-group="species" data-value="${esc(s)}">${esc(s)}</button>`;
-          })
-          .join("");
-        const labBadges = labs
-          .map(
-            (l) =>
-              `<button type="button" class="bci-lab-badge" data-group="lab" data-value="${esc(l)}">${esc(l)}</button>`
-          )
-          .join("");
-        const tagBadges = (d.tags || [])
-          .map((t) => {
-            const helpAttr = TAG_HELP[t] ? ` data-help="${esc(TAG_HELP[t])}"` : "";
-            return `<button type="button" class="bci-tag" data-group="tags" data-value="${esc(t)}"${helpAttr}>${esc(t)}</button>`;
-          })
-          .join("");
-        const site =
-          d.sublab && !labs.includes(d.sublab) && d.sublab !== joinList(d.lab, " / ")
-            ? d.sublab
-            : "";
-        const extraDataLinks = [d.fmriUrl, d.extraUrl, d.dataUrl]
-          .filter((u) => u && u !== d.url)
-          .map(
-            (u) =>
-              ` · <a class="bci-data-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(datasetLabel(u))}</a>`
-          )
-          .join("");
-        return `<article class="bci-card${isSelected ? " is-selected" : ""}${isLabMate ? " is-lab-mate" : ""}" data-card-id="${esc(d.id)}">
-          <div class="bci-card-top">
-            <a class="bci-card-title" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.name)}</a>
-            <div class="bci-card-badges">${modalityBadges}</div>
-          </div>
-          <div class="bci-card-species-row">
-            ${speciesBadges}
-            <span class="bci-n">N = ${esc(d.n)}</span>
-          </div>
-          <div class="bci-card-lab-row">
-            ${labBadges}
-            ${site ? `<span class="bci-site-badge">${esc(site)}</span>` : ""}
-          </div>
-          <div class="bci-anatomy-row">
-            <span class="bci-anatomy-pill">${esc(d.region)} · ${esc(d.depth)}</span>
-            <span class="bci-papers-pill">~${esc(d.papers)} papers</span>
-          </div>
-          ${tagBadges ? `<div class="bci-card-tags">${tagBadges}</div>` : ""}
-          <p class="bci-insight">${esc(d.insight)}</p>
-          <p class="bci-scale"><strong>Scale:</strong> ${esc(d.scale)}</p>
-          <p class="bci-task"><strong>Task:</strong> ${esc(d.task)}</p>
-          <p class="bci-paper"><strong>Paper:</strong> <a href="${esc(d.paperUrl || d.url)}" target="_blank" rel="noopener">${esc(d.paper)}</a>${
-            d.url
-              ? ` · <a class="bci-data-link" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(datasetLabel(d.url))}</a>`
-              : ""
-          }${extraDataLinks}</p>
-        </article>`;
+        return `<article class="bci-card${isSelected ? " is-selected" : ""}${isLabMate ? " is-lab-mate" : ""}" data-card-id="${esc(d.id)}">${cardBodyHtml(d)}</article>`;
       })
       .join("");
+  }
+
+  function cardBodyHtml(d) {
+    const methods = methodsOf(d);
+    const species = speciesOf(d);
+    const labs = labsOf(d);
+    const modalityBadges = methods
+      .map((m) => {
+        const color = METHOD_COLORS[m] || "#f0c9a8";
+        return `<span class="bci-modality" style="color:${color}">${esc(m)}</span>`;
+      })
+      .join("");
+    const speciesBadges = species
+      .map((s) => {
+        const speciesColor = SPECIES_COLORS[s] || "#f0c9a8";
+        return `<button type="button" class="bci-species-badge" style="color:${speciesColor}" data-group="species" data-value="${esc(s)}">${esc(s)}</button>`;
+      })
+      .join("");
+    const labBadges = labs
+      .map(
+        (l) =>
+          `<button type="button" class="bci-lab-badge" data-group="lab" data-value="${esc(l)}">${esc(l)}</button>`
+      )
+      .join("");
+    const tagBadges = (d.tags || [])
+      .map((t) => {
+        const helpAttr = TAG_HELP[t] ? ` data-help="${esc(TAG_HELP[t])}"` : "";
+        return `<button type="button" class="bci-tag" data-group="tags" data-value="${esc(t)}"${helpAttr}>${esc(t)}</button>`;
+      })
+      .join("");
+    const site =
+      d.sublab && !labs.includes(d.sublab) && d.sublab !== joinList(d.lab, " / ")
+        ? d.sublab
+        : "";
+    const extraDataLinks = [d.fmriUrl, d.extraUrl, d.dataUrl]
+      .filter((u) => u && u !== d.url)
+      .map(
+        (u) =>
+          ` · <a class="bci-data-link" href="${esc(u)}" target="_blank" rel="noopener">${esc(datasetLabel(u))}</a>`
+      )
+      .join("");
+    return `
+      <div class="bci-card-top">
+        <a class="bci-card-title" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.name)}</a>
+        <div class="bci-card-badges">${modalityBadges}</div>
+      </div>
+      <div class="bci-card-species-row">
+        ${speciesBadges}
+        <span class="bci-n">N = ${esc(d.n)}</span>
+      </div>
+      <div class="bci-card-lab-row">
+        ${labBadges}
+        ${site ? `<span class="bci-site-badge">${esc(site)}</span>` : ""}
+      </div>
+      <div class="bci-anatomy-row">
+        <span class="bci-anatomy-pill">${esc(d.region)} · ${esc(d.depth)}</span>
+        <span class="bci-papers-pill">~${esc(d.papers)} papers</span>
+      </div>
+      ${tagBadges ? `<div class="bci-card-tags">${tagBadges}</div>` : ""}
+      <p class="bci-insight">${esc(d.insight)}</p>
+      <p class="bci-scale"><strong>Scale:</strong> ${esc(d.scale)}</p>
+      <p class="bci-task"><strong>Task:</strong> ${esc(d.task)}</p>
+      <p class="bci-paper"><strong>Paper:</strong> <a href="${esc(d.paperUrl || d.url)}" target="_blank" rel="noopener">${esc(d.paper)}</a>${
+        d.url
+          ? ` · <a class="bci-data-link" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(datasetLabel(d.url))}</a>`
+          : ""
+      }${extraDataLinks}</p>
+    `;
   }
 
   function updateGraphStates(root, filtered, opts) {
@@ -4034,25 +4038,10 @@
 
     const tooltip = root.querySelector("[data-bci-tooltip]");
     if (focusNode && visibleIds.has(focusNode.id)) {
-      const focusLabNames = labsOf(focusNode);
-      const mateIds = new Set();
-      DATA.forEach((d) => {
-        if (d.id !== focusNode.id && sharesLab(d, focusNode)) mateIds.add(d.id);
-      });
-      const labJoined = joinList(focusLabNames);
-      const labNote =
-        mateIds.size > 0 ? `${labJoined} (${mateIds.size + 1} linked)` : labJoined;
-      const labDisplay =
-        focusNode.sublab && !focusLabNames.includes(focusNode.sublab)
-          ? `${labNote} · ${focusNode.sublab}`
-          : labNote;
-      tooltip.innerHTML = `
-        <div class="bci-tooltip-title">${esc(focusNode.name)}</div>
-        <div class="bci-tooltip-meta">${esc(joinList(focusNode.method))} · ${esc(joinList(focusNode.species))} · ~${esc(focusNode.papers)} papers · ${esc(labDisplay)}</div>
-        <div class="bci-tooltip-loc">${esc(focusNode.region)} — ${esc(focusNode.depth)}</div>
-        <div class="bci-tooltip-detail"><strong>Scale:</strong> ${esc(focusNode.scale)}</div>
-        <div class="bci-tooltip-detail"><strong>Task:</strong> ${esc(focusNode.task)}</div>
-      `;
+      if (tooltip.dataset.forId !== focusNode.id) {
+        tooltip.innerHTML = cardBodyHtml(focusNode);
+        tooltip.dataset.forId = focusNode.id;
+      }
       tooltip.classList.add("is-visible");
       positionTooltip(root, focusNode, tooltip);
     } else {

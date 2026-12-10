@@ -1068,8 +1068,8 @@ body.is-wide-page > footer {
   position: absolute;
   left: 0;
   top: 0;
-  max-width: min(360px, calc(100% - 24px));
-  padding: 0.62rem 0.84rem;
+  width: min(380px, calc(100% - 24px));
+  padding: 0.72rem 0.8rem;
   border: 1px solid rgba(240, 201, 168, 0.55);
   background: rgba(8, 5, 8, 0.97);
   border-radius: 4px;
@@ -1083,43 +1083,6 @@ body.is-wide-page > footer {
 
 .bci-tooltip.is-visible {
   opacity: 1;
-}
-
-.bci-tooltip-title {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: rgba(255, 246, 240, 0.98);
-  margin-bottom: 0.18rem;
-  line-height: 1.35;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.bci-tooltip-meta {
-  font-size: 0.74rem;
-  color: rgba(240, 201, 168, 0.9);
-  margin-bottom: 0.22rem;
-  line-height: 1.4;
-  white-space: normal;
-}
-
-.bci-tooltip-loc {
-  font-size: 0.72rem;
-  color: rgba(255, 246, 240, 0.62);
-  margin-bottom: 0.28rem;
-  line-height: 1.4;
-}
-
-.bci-tooltip-detail {
-  font-size: 0.72rem;
-  color: rgba(255, 246, 240, 0.78);
-  line-height: 1.4;
-  margin-top: 0.12rem;
-}
-
-.bci-tooltip-detail strong {
-  color: rgba(240, 201, 168, 0.92);
-  font-weight: 600;
 }
 
 /* Tablet / mid-width: keep left list sidebar + graph */
