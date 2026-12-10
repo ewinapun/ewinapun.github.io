@@ -4311,11 +4311,14 @@
             <label>Subject
               <input type="text" name="name" required placeholder="e.g. wrong lab on AJILE12, or missing OpenNeuro ds00…" />
             </label>
-            <label>URL / DOI (optional)
-              <input type="url" name="url" placeholder="https://doi.org/… or DANDI / OpenNeuro link" />
+            <label>Your email
+              <input type="email" name="email" required placeholder="you@example.com" />
             </label>
-            <label>Your email (optional)
-              <input type="email" name="email" placeholder="you@example.com" />
+            <label>Dataset URL / DOI (optional)
+              <input type="url" name="url" placeholder="DANDI / OpenNeuro / Dryad link or DOI" />
+            </label>
+            <label>Paper link (optional)
+              <input type="url" name="paper" placeholder="https://doi.org/… or journal / bioRxiv link" />
             </label>
             <label class="bci-suggest-notes">Notes
               <textarea name="notes" rows="2" placeholder="What’s wrong or missing? Include lab, method, task, paper, or fix details…"></textarea>
@@ -4431,6 +4434,7 @@
       return {
         name: String(fd.get("name") || "").trim(),
         url: String(fd.get("url") || "").trim(),
+        paper: String(fd.get("paper") || "").trim(),
         email: String(fd.get("email") || "").trim(),
         notes: String(fd.get("notes") || "").trim(),
       };
@@ -4450,6 +4454,10 @@
           if (suggestStatus) suggestStatus.textContent = "Add a short subject (and notes help).";
           return;
         }
+        if (!payload.email) {
+          if (suggestStatus) suggestStatus.textContent = "Add your email so I can follow up.";
+          return;
+        }
         const submitBtn = suggestForm.querySelector(".bci-suggest-submit");
         if (submitBtn) submitBtn.disabled = true;
         if (suggestStatus) suggestStatus.textContent = "Sending…";
@@ -4465,8 +4473,9 @@
               subject: `[ibci-catalog] ${payload.name}`,
               from_name: "iBCI catalog feedback",
               name: payload.name,
-              url: payload.url || "none",
-              ...(payload.email ? { email: payload.email } : {}),
+              dataset_url: payload.url || "none",
+              paper_link: payload.paper || "none",
+              email: payload.email,
               message: payload.notes || "none",
             }),
           });
