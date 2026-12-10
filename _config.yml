@@ -2,7 +2,7 @@
 # Site settings
 # -----------------------------------------------------------------------------
 name: Ewina Pun
-email: tsam_kiu_pun@brown.edu
+email:
 description: > # this means to ignore newlines until "url:"
   Computational neuroscientist at Tacit working on ML evaluation and brain-computer interfaces.
 
