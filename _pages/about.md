@@ -14,9 +14,11 @@ news: true
 social: true
 ---
 
-I joined <a href="https://www.tacit.ai" target="_blank" rel="noopener">Tacit</a> as its first computational neuroscientist, shaping the future of silent speech technology. I work on multimodal ML model evaluation and everything data—from collection and quality control to analysis and visualization. My Ph.D. research focused on designing stable and reliable brain-computer interfaces for long-term continuous clinical use for people with tetraplegia. My advisor, Dr. Leigh Hochberg at <a href="https://www.braingate.org/">BrainGate</a>, taught me how to solve problems from first principles with a human-centric lens, and how to deliver impactful presentations—without forgetting to crack a few jokes along the way.
+My path started at USC, where I earned my bachelor's and master's degrees in EE and BME, designing BioMEMS for implantable devices and adaptive subspace identification for dynamic tracking in BCI.
 
-Prior to Brown, I completed both my undergraduate and master's degrees at USC, majoring in EE and BME. I researched BioMEMS design for implantable devices and adaptive subspace identification for dynamic tracking in BCI.
+During my Ph.D. at Brown with <a href="https://www.braingate.org/" target="_blank" rel="noopener">BrainGate</a>, I built methods to keep intracortical brain-computer interfaces stable and reliable for long-term, at-home use by people with tetraplegia. From my advisor, Dr. Leigh Hochberg, I learned to solve problems from first principles with a human-centric lens, and to give a talk people remember—without forgetting to crack a few jokes along the way.
+
+Decoding what someone intends from their body's signals turned out to be a problem I couldn't put down. Today I'm the first computational neuroscientist at <a href="https://www.tacit.ai" target="_blank" rel="noopener">Tacit</a>, where we're building silent speech technology—understanding what people mean to say without them saying it aloud. I evaluate our multimodal ML models and own the data end to end: collection, quality control, analysis, and visualization.
 
 Outside of work, I was a competitive ballroom dancer at Brown—and I still chase new skills the same way I chase a problem. Skiing, music, baking, artisan chocolates (yes, Level 1 IICCT-certified): whatever I pick up, I tend to hyperfocus until it sticks.
 
