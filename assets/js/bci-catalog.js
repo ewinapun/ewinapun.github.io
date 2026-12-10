@@ -4414,7 +4414,7 @@
     const suggestStatus = root.querySelector("[data-bci-suggest-status]");
     const suggestThanks = root.querySelector("[data-bci-suggest-thanks]");
     const suggestIntro = root.querySelector("[data-bci-suggest-intro]");
-    const SUGGEST_ENDPOINT = "https://formsubmit.co/ajax/ewinatkpun@gmail.com";
+    const SUGGEST_ENDPOINT = "https://formsubmit.co/ajax/bf2fe3ff70fbd5bf7b6eb7f506173636";
 
     if (suggestToggle && suggestForm) {
       suggestToggle.addEventListener("click", () => {
