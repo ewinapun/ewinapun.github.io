@@ -54,8 +54,8 @@
     "papers": 18,
     "region": "Motor cortex hand-knob (M1 / area 4–6d)",
     "depth": "Intracortical",
-    "x": 413,
-    "y": 142,
+    "x": 466,
+    "y": 136,
     "insight": "Multi-site clinical iBCI: long-horizon array yield and cursor-decoding SNR across the first 14 BrainGate/BrainGate2 participants—emphasizes longevity and electrode count scaling over a single task design.",
     "scale": "2,289 yield sessions; 729 closed-loop cursor sessions; sessions typically ~2–5 h (≈2×/week)",
     "task": "Cursor control (Radial-8, grid, Fitts, variants); yield from all research sessions",
@@ -76,8 +76,8 @@
     "papers": 8,
     "region": "Motor cortex hand-knob (M1)",
     "depth": "Intracortical",
-    "x": 433,
-    "y": 159,
+    "x": 447,
+    "y": 140,
     "insight": "Same Utah/BrainGate hardware lineage, different question: label-free instability monitoring under a fixed decoder—tracks when to recalibrate rather than maximizing peak bitrate.",
     "scale": "T5: 6 sessions / ~1.4 h over 28 days; T11: 15 sessions / ~2.4 h over ~4 months",
     "task": "Closed-loop 2D cursor (random target; center-out point-and-click)",
@@ -96,10 +96,10 @@
     "sublab": "Stanford NPTL",
     "authors": "Willett, Henderson",
     "papers": 48,
-    "region": "Ventral premotor / Broca-adjacent (6v)",
+    "region": "Ventral precentral (6v) + area 44",
     "depth": "Intracortical",
-    "x": 311,
-    "y": 278,
+    "x": 403,
+    "y": 249,
     "insight": "Large-vocabulary attempted-speech → text iBCI: 25 sessions of sentence production from ventral premotor / Broca arrays—distinct from handwriting (H2) and cursor tasks.",
     "scale": "12,100 sentences across ~25 sessions (~4 months); ~41±4 min neural data/day; ~140 min/day incl. breaks",
     "task": "Attempted speaking of cued sentences (plus orofacial instructed-delay blocks)",
@@ -120,8 +120,8 @@
     "papers": 14,
     "region": "Motor cortex (M1 hand area)",
     "depth": "Intracortical",
-    "x": 407,
-    "y": 141,
+    "x": 442,
+    "y": 176,
     "insight": "Nonlinear Manifold Alignment with Dynamics (NoMAD) for unsupervised iBCI decoder stabilization—human T11 release; paper also analyzes separate monkey motor datasets.",
     "scale": "2 NWB sessions · 192-ch 20-ms binned spikes + cursor/target",
     "task": "Cursor / memory-guided blocks used to evaluate unsupervised recalibration",
@@ -142,8 +142,8 @@
     "papers": 10,
     "region": "Motor cortex hand-knob (M1 / area 4–6d)",
     "depth": "Intracortical",
-    "x": 415,
-    "y": 154,
+    "x": 457,
+    "y": 135,
     "insight": "Attempted hand-gesture encoding in precentral ensembles—discrete gesture vocabulary vs continuous cursor or speech.",
     "scale": "8,249 attempted hand gestures (processed features)",
     "task": "Attempted hand gestures with intracortical arrays",
@@ -164,8 +164,8 @@
     "papers": 26,
     "region": "Motor cortex (M1 arm/hand)",
     "depth": "Intracortical",
-    "x": 448,
-    "y": 151,
+    "x": 475,
+    "y": 145,
     "insight": "Human Utah-array motor cortex recordings for high-DoF prosthetic arm reach/grasp/hand-shape control (Wodlinger/Downey/Collinger, UPitt RNEL).",
     "scale": "Clinical iBCI sessions · 7–10 DoF robotic arm control",
     "task": "Attempted reach, orientation, and hand shaping for anthropomorphic prosthetic arm control",
@@ -186,8 +186,8 @@
     "papers": 12,
     "region": "Motor cortex hand-knob (M1 / area 4–6d)",
     "depth": "Intracortical",
-    "x": 416,
-    "y": 147,
+    "x": 461,
+    "y": 179,
     "insight": "Dexterous finger BMI lineage: years-long 2-DoF finger manipulandum with SBP/TCR features—optimized for chronic finger decoding and long-timescale ML benchmarks.",
     "scale": "312 sessions on 303 days spanning 1,242 days",
     "task": "2-DoF finger manipulandum (center-out & random); chronic M1",
@@ -208,8 +208,8 @@
     "papers": 18,
     "region": "Motor cortex hand-knob (M1)",
     "depth": "Intracortical",
-    "x": 436,
-    "y": 164,
+    "x": 429,
+    "y": 149,
     "insight": "Closed-loop intracortical BMI for simultaneous independent index vs middle-ring-small finger-group movements (Chestek lab, Michigan).",
     "scale": "Utah-array M1 · multi-session closed-loop finger control",
     "task": "Real-time linear decoding of two individuated finger groups",
@@ -230,8 +230,8 @@
     "papers": 165,
     "region": "M1 + dorsal premotor (PMd)",
     "depth": "Intracortical",
-    "x": 399,
-    "y": 133,
+    "x": 421,
+    "y": 167,
     "insight": "Neural Latents Benchmark (NLB’21) motor-cortex set: macaque M1+PMd Utah-array delayed maze reaches—classic preparatory dynamics / population-geometry corpus (NLB ships standard + scaled S/M/L splits).",
     "scale": "NLB’21 MC_Maze · full session 2,869 trials + larger maze split",
     "task": "Delayed maze reaching with many reach conditions",
@@ -252,8 +252,8 @@
     "papers": 145,
     "region": "Motor cortex hand-knob (M1)",
     "depth": "Intracortical",
-    "x": 437,
-    "y": 157,
+    "x": 451,
+    "y": 185,
     "insight": "Neural Latents Benchmark (NLB’21) MC_RTT session (self-paced random-target reaches) drawn from the Sabes Indy/Loco macaque M1 continuous-reaching corpus—widely reused for decoder and latent-dynamics work beyond NLB.",
     "scale": "NLB’21 MC_RTT curated session · parent Indy/Loco release ~47 sessions",
     "task": "Self-paced random-target continuous reaching with hand kinematics",
@@ -274,8 +274,8 @@
     "papers": 95,
     "region": "M1 + dorsal premotor (PMd)",
     "depth": "Intracortical",
-    "x": 400,
-    "y": 126,
+    "x": 435,
+    "y": 122,
     "insight": "Standard macaque M1/PMd spiking datasets during center-out reach, random-target reach, and isometric wrist tasks—foundational for latent manifold & decoder alignment studies.",
     "scale": "Multi-session M1/PMd Utah array + EMG / wrist-force recordings",
     "task": "Center-out reach, random-target reach, and isometric wrist force tasks",
@@ -296,8 +296,8 @@
     "papers": 85,
     "region": "Somatosensory area 2",
     "depth": "Intracortical",
-    "x": 513,
-    "y": 146,
+    "x": 500,
+    "y": 149,
     "insight": "Neural Latents Benchmark (NLB’21) somatosensory set: area 2 during center-out reaching with unexpected mechanical arm bumps—input-driven corrective / sensory-feedback dynamics (Chowdhury/Miller).",
     "scale": "NLB’21 Area2_Bump · center-out reaches with mechanical arm bumps",
     "task": "Center-out reaching with random mechanical perturbations",
@@ -318,8 +318,8 @@
     "papers": 60,
     "region": "Dorsal premotor (PMd)",
     "depth": "Intracortical",
-    "x": 389,
-    "y": 122,
+    "x": 413,
+    "y": 130,
     "insight": "Macaque M1 and dorsal premotor spikes during a sequential reaching task (Perich/Lawlor/Kording/Miller)—CRCNS motor-cortex download, not Flint center-out.",
     "scale": "~385 MB MATLAB · Utah arrays in M1 + PMd during sequential reaches",
     "task": "Sequential on-screen cursor reaches to multiple targets per trial",
@@ -340,8 +340,8 @@
     "papers": 32,
     "region": "Posterior parietal cortex (PPC)",
     "depth": "Intracortical",
-    "x": 588,
-    "y": 192,
+    "x": 569,
+    "y": 167,
     "insight": "Parietal reach and saccade-region recordings during coordinated looking and reaching (gaze anchoring)—tests inhibitory communication between areas.",
     "scale": "Large trial database across reach–saccade and saccade-only conditions",
     "task": "Reach–saccade vs saccade-only tasks with second-target delays",
@@ -362,8 +362,8 @@
     "papers": 75,
     "region": "Dorsomedial frontal cortex (DMFC)",
     "depth": "Intracortical",
-    "x": 260,
-    "y": 175,
+    "x": 372,
+    "y": 118,
     "insight": "Neural Latents Benchmark (NLB’21) cognitive-timing set: dorsomedial frontal cortex during Ready–Set–Go interval reproduction—latent states without moment-by-moment kinematics as the primary readout.",
     "scale": "NLB’21 DMFC_RSG · 1 session (interval reproduction; eye/hand Go)",
     "task": "Ready–Set–Go time-interval estimation and reproduction",
@@ -384,8 +384,8 @@
     "papers": 16,
     "region": "Motor cortex (M1 arm/hand)",
     "depth": "Intracortical",
-    "x": 442,
-    "y": 155,
+    "x": 470,
+    "y": 173,
     "insight": "Floating microelectrode arrays in monkey M1 during an object×location reach-to-grasp task with intramuscular EMG (Rouse/Schieber).",
     "scale": "2 monkeys · M1 FMAs + 16-ch upper-extremity EMG",
     "task": "Reach to, grasp, and manipulate objects at varied locations",
@@ -406,8 +406,8 @@
     "papers": 18,
     "region": "Posterior parietal cortex (PPC)",
     "depth": "Intracortical",
-    "x": 595,
-    "y": 201,
+    "x": 564,
+    "y": 177,
     "insight": "PPC Utah-array attempted finger presses in a tetraplegic participant (Guan/Andersen)—stable finger representational structure after paralysis.",
     "scale": "10 sessions · ~96-ch PPC Utah array · ~4,080 finger-press trials",
     "task": "Attempted finger-press BCI task (PPC Utah array)",
@@ -427,8 +427,8 @@
     "authors": "Guan, Andersen",
     "region": "PPC + M1 hand-knob",
     "depth": "Intracortical",
-    "x": 558,
-    "y": 181,
+    "x": 554,
+    "y": 175,
     "insight": "Bimanual attempted finger movements from PPC and M1 hand-knob arrays—extends PPC_Finger toward right/left hand comparisons.",
     "scale": "PPC + motor-cortex arrays · attempted left/right finger movements",
     "task": "Attempted individual finger movements of right and left hands",
@@ -447,10 +447,10 @@
     "sublab": "MGH / Harvard",
     "authors": "Paulk, Cash",
     "papers": 28,
-    "region": "Ventral premotor / Broca-adjacent (6v)",
+    "region": "Superior temporal gyrus (+ MFG, ventral motor, angular)",
     "depth": "Intracortical",
-    "x": 319,
-    "y": 274,
+    "x": 430,
+    "y": 318,
     "insight": "Acute intraoperative Neuropixels in human cortex during neurosurgery—depth-resolved populations, not chronic closed-loop BCI.",
     "scale": "~2.8 h total · up to ~100 simultaneous units",
     "task": "Acute intraoperative cortical recording (incl. ventral motor); not closed-loop BCI",
@@ -469,10 +469,10 @@
     "sublab": "UC San Diego",
     "authors": "Tostado-Marcos, Gilja",
     "papers": 12,
-    "region": "Ventral premotor (PMv)",
+    "region": "RA (song motor nucleus; laryngeal motor cortex analog)",
     "depth": "Intracortical",
-    "x": 337,
-    "y": 267,
+    "x": 407,
+    "y": 268,
     "insight": "Zebra finch RA (and HVC) Neuropixels during awake naturalistic singing—population dynamics and vocal reconstruction (Tostado-Marcos/Arneodo/Gentner/Gilja).",
     "scale": "Neuropixels 1.0 in RA (± HVC in 2 birds) + song audio",
     "task": "Awake singing; motif-aligned RA population activity and audio reconstruction",
@@ -493,8 +493,8 @@
     "papers": 320,
     "region": "Primary visual cortex (V1)",
     "depth": "Intracortical",
-    "x": 697,
-    "y": 257,
+    "x": 716,
+    "y": 264,
     "insight": "Standardized Neuropixels survey of the mouse visual system during visual stimuli (Allen Brain Observatory)—not a motor BCI, but the main public high-density probe reference.",
     "scale": "Tens of thousands of units across visual cortex, thalamus, hippocampus",
     "task": "Visual stimulus encoding / Neuropixels population physiology",
@@ -1174,10 +1174,10 @@
     "sublab": "Stanford NPTL",
     "authors": "Kunz, Henderson",
     "papers": 1,
-    "region": "Ventral precentral (area 6v / orofacial)",
+    "region": "Ventral precentral (6v) + 55b",
     "depth": "Intracortical (Utah)",
-    "x": 329,
-    "y": 290,
+    "x": 412,
+    "y": 244,
     "insight": "This is the exact public 2025 Cell dataset used by the RuxyTrace thought-transfer page: inner/imagined speech, attempted speech, 50-word and open-vocabulary sentence blocks, plus privacy / keyword-gating experiments.",
     "scale": "10.8 GB · sentenceData + multiple verbal/cognitive task archives",
     "task": "Inner speech, attempted speech, isolated verbal behaviors, sentence decoding, and keyword-gated privacy-control tasks",
@@ -1218,10 +1218,10 @@
     "sublab": "Brown",
     "authors": "Gusman, Hochberg",
     "papers": 1,
-    "region": "Ventral premotor / Broca-adjacent (6v)",
+    "region": "Precentral 6d (hand knob) + 6v",
     "depth": "Intracortical",
-    "x": 311,
-    "y": 279,
+    "x": 453,
+    "y": 164,
     "insight": "Observation-driven motor-cortex encoding: single-unit responses scale with how human-like the observed effector looks (hand → robot → dots), with open-loop active/passive grip conditions—useful for embodiment and prosthetic-avatar design.",
     "scale": "~231 MB · multiple JD / Naive-JD / Virtual Effector sessions across T11 and T17 arrays",
     "task": "Passive and attempted observation of grasp-like movements by human, robot, and jittered-dot effectors with anthropomorphicity ratings",
@@ -1242,8 +1242,8 @@
     "papers": 1,
     "region": "Motor cortex hand-knob (M1)",
     "depth": "Intracortical",
-    "x": 434,
-    "y": 166,
+    "x": 454,
+    "y": 158,
     "insight": "Sustained multi-gesture iBCI control: Gesture Hero hold durations (1–4 s) plus closed-loop multi-gesture drag-and-drop with a latch decoder—bridges discrete click vocabularies and long-hold computer interactions.",
     "scale": "~8.2 GB · Gesture Hero sessions for T5/T11 plus two T11 drag-and-drop sessions (1344 neural features @ 20 ms)",
     "task": "Sustained hand-gesture attempts and closed-loop 2D cursor multi-gesture click / drag-and-drop",
@@ -1264,8 +1264,8 @@
     "papers": 220,
     "region": "Motor cortex hand-knob (M1 / area 4–6d)",
     "depth": "Intracortical",
-    "x": 415,
-    "y": 142,
+    "x": 449,
+    "y": 127,
     "insight": "Canonical high-rate communication iBCI: attempted handwriting decoded to text at ~90 char/min (Willett et al., BrainGate T5). Public Dryad/DANDI releases of the handwriting corpus.",
     "scale": "1,000 sentences / 43,501 characters over 10.7 h (two 96-ch Utah arrays)",
     "task": "Attempted handwriting sentence copy with real-time RNN brain-to-text decoding",
@@ -1286,8 +1286,8 @@
     "papers": 35,
     "region": "Motor cortex (M1 hand area)",
     "depth": "Intracortical",
-    "x": 408,
-    "y": 135,
+    "x": 434,
+    "y": 168,
     "insight": "Year-long handwriting BCI stability: Continual Online Recalibration with Pseudo-labels (CORP) without interrupting the user—benchmark for unsupervised decoder maintenance.",
     "scale": "21 released sessions (11 seed + 10 online eval); additional holdouts planned for competition",
     "task": "Instructed-delay handwriting sentence copy with frozen vs continually recalibrated RNN decoding",
@@ -1308,8 +1308,8 @@
     "papers": 2,
     "region": "Motor cortex hand-knob (M1)",
     "depth": "Intracortical",
-    "x": 430,
-    "y": 162,
+    "x": 460,
+    "y": 161,
     "insight": "Finger-attempt typing on a familiar QWERTY layout: bimanual key selection with language-model sentence decoding—higher throughput than many continuous cursor paradigms.",
     "scale": "~38 GB across two participants with six arrays each · calibration + free-typing blocks",
     "task": "Isolated finger movements, open-loop calibration sentences, and free closed-loop typing",
@@ -1328,10 +1328,10 @@
     "sublab": "Brown",
     "authors": "Jude, Hochberg",
     "papers": 1,
-    "region": "Mid precentral (area 55b)",
+    "region": "Precentral 6v + 55b (T17)",
     "depth": "Intracortical",
-    "x": 372,
-    "y": 231,
+    "x": 411,
+    "y": 225,
     "insight": "Speech decoding under longstanding anarthria and ventilator dependence—tests phoneme vs linguistic-unit strategies when articulator movement is absent.",
     "scale": "~19 GB of session blocks with threshold crossings / spike power",
     "task": "Internal speech of phonemes, words, and sentences without vocalization",
@@ -1350,10 +1350,10 @@
     "sublab": "UC Davis",
     "authors": "Card, Brandman",
     "papers": 40,
-    "region": "Ventral precentral (area 6v)",
+    "region": "Ventral precentral (55b, d6v, 4, v6v)",
     "depth": "Intracortical",
-    "x": 341,
-    "y": 311,
+    "x": 419,
+    "y": 232,
     "insight": "NEJM speech BCI with four arrays (256 ch): 30-min calibration to high accuracy and months of conversational use—core Brain-to-Text ’25 competition corpus.",
     "scale": "11,000+ copy-task trials across 45 sessions / ~20 months; 22k+ personal-use sentences; paper: 30 min calibration + 1.4 h further training on day 2",
     "task": "Attempted speech copy-task and self-paced conversation-mode decoding to text/TTS",
@@ -1372,10 +1372,10 @@
     "sublab": "UC Davis",
     "authors": "Singer-Clark, Brandman",
     "papers": 5,
-    "region": "Ventral precentral (area 6v / speech-motor)",
+    "region": "Ventral precentral (d6v; T15 speech arrays)",
     "depth": "Intracortical",
-    "x": 336,
-    "y": 298,
+    "x": 422,
+    "y": 219,
     "insight": "Same speech-motor implant site used for 2D cursor + click via non-speech motor imagery—shows speech arrays can dual-purpose as computer mouse control.",
     "scale": "Multi-session · 10 ms neural features, targets, cursor, and online decoder outputs",
     "task": "Closed-loop radial/grid target acquisition with dwell or click selection",
@@ -1396,8 +1396,8 @@
     "papers": 25,
     "region": "SMG / PMv / S1 (multi-array)",
     "depth": "Intracortical",
-    "x": 548,
-    "y": 248,
+    "x": 522,
+    "y": 242,
     "insight": "Multi-area grasp-circuit decoding: spoken color/grasp labels and motor imagery from three Utah arrays outside classic hand-knob M1.",
     "scale": "~1.1 GB preprocessed firing-rate tables across imagery and speech conditions",
     "task": "Spoken colors/grasps and motor-imagery grasp decoding",
@@ -1462,8 +1462,8 @@
     "papers": 180,
     "region": "M1 + dorsal premotor (PMd)",
     "depth": "Intracortical",
-    "x": 395,
-    "y": 130,
+    "x": 419,
+    "y": 143,
     "insight": "Foundational macaque reach dynamics dataset (two 96-ch Utah arrays)—population preparation/execution analyses and NLB-adjacent reuse.",
     "scale": "~10 M1+PMd reaching sessions",
     "task": "Right-hand reaching tasks with multi-electrode population recordings",
@@ -1484,8 +1484,8 @@
     "papers": 40,
     "region": "M1 + dorsal premotor (PMd)",
     "depth": "Intracortical",
-    "x": 401,
-    "y": 133,
+    "x": 439,
+    "y": 145,
     "insight": "Delay-period structure and variability across multiple cursor-task designs—useful for preparatory-activity and BMI state-estimation work.",
     "scale": "12 sessions / ~39.5 GB with spikes, LFP, hand/eye/cursor kinematics",
     "task": "Four variants of cursor-movement tasks with instructed delays",
@@ -1506,8 +1506,8 @@
     "papers": 55,
     "region": "M1 + dorsal premotor (PMd)",
     "depth": "Intracortical",
-    "x": 396,
-    "y": 123,
+    "x": 426,
+    "y": 131,
     "insight": "Large multi-monkey chronic reaching corpus spanning center-out and continuous random-target acquisition—built for long-term manifold stability.",
     "scale": "111 sessions / ~13.2 GB across up to four macaques",
     "task": "Center-out and continuous random-target reaching",
@@ -1528,8 +1528,8 @@
     "papers": 30,
     "region": "Motor cortex hand-knob (M1 / area 4–6d)",
     "depth": "Intracortical (microwire)",
-    "x": 420,
-    "y": 146,
+    "x": 470,
+    "y": 155,
     "insight": "Closed-loop 2D BMI cursor with chronic microwire arrays—tests invariant neural dynamics across different movement commands.",
     "scale": "13 sessions / ~1 GB binned spikes + BMI kinematics/targets",
     "task": "Closed-loop 2D cursor BMI control",
@@ -1550,8 +1550,8 @@
     "papers": 12,
     "region": "M1 + dorsal premotor (PMd)",
     "depth": "Intracortical",
-    "x": 397,
-    "y": 129,
+    "x": 420,
+    "y": 155,
     "insight": "Additional chronic macaque motor corpus frequently reused in large-scale primate spike piles / foundation-model pretraining.",
     "scale": "~50 sessions across 2 macaques",
     "task": "Motor / reaching-related intracortical recordings",
@@ -1594,8 +1594,8 @@
     "papers": 8,
     "region": "Motor cortex hand-knob (M1)",
     "depth": "Intracortical",
-    "x": 435,
-    "y": 166,
+    "x": 466,
+    "y": 145,
     "insight": "Guy Wilson’s long-horizon cursor nonstationarity dataset: HMM/PRI-T target inference for unsupervised recalibration across years of T5 closed-loop cursor use, with a 1-month online recalibration comparison.",
     "scale": "~1.7 GB · multi-year historical T5 cursor sessions + 1-month online recalibration blocks (T11 freeform withheld for PHI)",
     "task": "Closed-loop 2D cursor / Fitts-style control with unsupervised vs supervised recalibration comparisons",
@@ -1614,10 +1614,10 @@
     "sublab": "UC Davis",
     "authors": "Wairagkar, Brandman",
     "papers": 12,
-    "region": "Ventral precentral (area 6v)",
+    "region": "Ventral precentral (55b, d6v, 4, v6v)",
     "depth": "Intracortical",
-    "x": 340,
-    "y": 299,
+    "x": 413,
+    "y": 253,
     "insight": "Closed-loop brain-to-voice (not just text): synthesizes audible speech with intonation/singing control from 256-ch speech-motor arrays—Singer-Clark is a core coauthor on the T15 voice pipeline.",
     "scale": "~27 GB neural + control-experiment package with residual vocalization / IMU measurements",
     "task": "Attempted speech with real-time voice synthesis feedback; prosody and short melody modulation",
@@ -1638,8 +1638,8 @@
     "papers": 3,
     "region": "Ventral precentral (area 6v / orofacial)",
     "depth": "Intracortical",
-    "x": 332,
-    "y": 289,
+    "x": 406,
+    "y": 259,
     "insight": "Encoding of speech mode and loudness in ventral precentral gyrus—complements Card/Wairagkar/Singer-Clark T15 speech BCI releases with paralinguistic dimensions.",
     "scale": "Intracortical speech-BCI sessions · 5–10 min task blocks within each session (UC Davis)",
     "task": "Attempted speech across modes/loudness conditions in ventral precentral cortex",
@@ -1660,8 +1660,8 @@
     "papers": 6,
     "region": "M1 + dorsal premotor (PMd)",
     "depth": "Intracortical",
-    "x": 399,
-    "y": 128,
+    "x": 430,
+    "y": 141,
     "insight": "Intracortical BCI for virtual-reality navigation in macaques—bridges lab center-out paradigms toward more ecological navigation control.",
     "scale": "Intracortical recordings during VR navigation BCI",
     "task": "Intracortical decoding for navigation in virtual reality",
@@ -1682,8 +1682,8 @@
     "papers": 5,
     "region": "Ventral premotor (PMv)",
     "depth": "Intracortical",
-    "x": 343,
-    "y": 271,
+    "x": 377,
+    "y": 250,
     "insight": "BMI decoding from PMv rather than classic M1/PMd—tests grasp/action representations in ventral premotor cortex for prosthetic control.",
     "scale": "Intracortical ventral premotor BMI sessions",
     "task": "Intracortical brain-machine interface control driven by ventral premotor activity",
@@ -1702,10 +1702,10 @@
     "sublab": "Stanford NPTL",
     "authors": "Deo, Henderson",
     "papers": 10,
-    "region": "Motor cortex (M1 arm/hand)",
+    "region": "Precentral gyrus (dorsal to ventral, 20 arrays)",
     "depth": "Intracortical",
-    "x": 445,
-    "y": 161,
+    "x": 435,
+    "y": 186,
     "insight": "Single-neuron map of whole-body representations across the human precentral gyrus—intermixed limb/orofacial/speech tuning beyond a simple homunculus.",
     "scale": "20 Utah arrays across 8 BrainGate participants · delayed whole-body movement conditions",
     "task": "Delayed attempted or executed movements spanning multiple body effectors",
@@ -1726,8 +1726,8 @@
     "papers": 4,
     "region": "Motor cortex (M1 hand area)",
     "depth": "Intracortical",
-    "x": 400,
-    "y": 134,
+    "x": 428,
+    "y": 159,
     "insight": "Discrete Direction Selection (DDS) decoder for iBCI cursor velocity—shows choosing from a small option set can beat continuous velocity decoding.",
     "scale": "DDS decoder evaluation in human-operated real-time iBCI simulation",
     "task": "Intracortical cursor velocity control comparing discrete-option vs continuous decoders",
@@ -1748,8 +1748,8 @@
     "papers": 18,
     "region": "Motor cortex (M1 hand area)",
     "depth": "Intracortical",
-    "x": 406,
-    "y": 137,
+    "x": 452,
+    "y": 174,
     "insight": "Shows finger-BMI prediction error rises across task contexts (springs/wrist posture) even when online control remains usable—relevant to FES hand restoration.",
     "scale": "Offline 1-DoF/2-DoF finger kinematics + EMG under spring/wrist context changes",
     "task": "Predicting finger movements across varying BMI / FES-relevant task contexts",
@@ -1770,8 +1770,8 @@
     "papers": 8,
     "region": "Motor cortex hand-knob (M1 / area 4–6d)",
     "depth": "Intracortical",
-    "x": 414,
-    "y": 150,
+    "x": 456,
+    "y": 143,
     "insight": "Human preparatory vs execution activity for intended movement—implications for when iBCI decoders should listen during instructed-delay control.",
     "scale": "Intracortical delayed-movement sessions separating preparation vs execution",
     "task": "Delayed intended-movement tasks separating preparatory and execution encoding",
@@ -1792,8 +1792,8 @@
     "papers": 20,
     "region": "Motor cortex hand-knob (M1)",
     "depth": "Intracortical",
-    "x": 434,
-    "y": 167,
+    "x": 460,
+    "y": 154,
     "insight": "Adversarial-domain methods (ADAN/Cycle-GAN) to keep iBCI decoders accurate as neural statistics drift—complement to MINDFUL/Wilson unsupervised recalibration.",
     "scale": "Intracortical BMI sessions for adversarial recalibration analyses",
     "task": "Offline/online evaluation of adversarial domain adaptation for long-term decoding stability",
@@ -1814,8 +1814,8 @@
     "papers": 25,
     "region": "Motor cortex hand-knob (M1 / area 4–6d)",
     "depth": "Intracortical",
-    "x": 415,
-    "y": 143,
+    "x": 449,
+    "y": 150,
     "insight": "Multi-effector iBCI: RNN-enabled bimanual control rather than single-cursor/single-arm decoding—expands functional restoration beyond one effector.",
     "scale": "Bimanual BCI sessions ~10–15 min; ~25 min open-loop/day; eval days with 4–8 × 5-min blocks",
     "task": "Brain control of bimanual movements with recurrent neural network decoders",
@@ -1836,8 +1836,8 @@
     "papers": 8,
     "region": "Somatosensory cortex (S1 hand)",
     "depth": "Intracortical",
-    "x": 531,
-    "y": 150,
+    "x": 494,
+    "y": 159,
     "insight": "Human S1 multisensory tactile exploration of arm/finger stimuli—complements motor iBCI corpora with sensory-side intracortical data.",
     "scale": "Human S1 tactile stimulation recordings",
     "task": "Multisensory tactile stimuli to arm and finger during S1 recording",
@@ -1902,8 +1902,8 @@
     "papers": 10,
     "region": "Motor cortex hand-knob (M1 / area 4–6d)",
     "depth": "Intracortical",
-    "x": 416,
-    "y": 149,
+    "x": 445,
+    "y": 168,
     "insight": "Continuous rhythmic cycling in macaque motor cortex—complements discrete reach/maze tasks with ongoing locomotor-like kinematics.",
     "scale": "Motor cortex spiking during cycling",
     "task": "Cycling / rhythmic motor behavior with population spiking",
@@ -2100,8 +2100,8 @@
     "papers": 1,
     "region": "Posterior parietal cortex (PPC)",
     "depth": "Intracortical",
-    "x": 596,
-    "y": 202,
+    "x": 560,
+    "y": 169,
     "insight": "Human PPC+M1 single-neuron center-out with coordinated hand and eye targets—shows compositional, additively separable hand/eye codes in PPC for modular decoding.",
     "scale": "412 neurons across 11 sessions (251 MC, 161 PPC) · processed FR + target labels",
     "task": "Hand-only, eye-only, and coordinated hand–eye center-out reaching",
@@ -2120,10 +2120,10 @@
     "sublab": "UPitt RNEL / UChicago",
     "authors": "Collinger",
     "papers": 25,
-    "region": "Motor cortex (M1 arm/hand)",
+    "region": "M1 + S1 (hand)",
     "depth": "Intracortical",
-    "x": 444,
-    "y": 149,
+    "x": 477,
+    "y": 165,
     "insight": "Large NIH UH3 bidirectional BCI archive for dexterous arm/hand control with ICMS tactile feedback—companion to public H1 slices; access via DABI (not fully open download).",
     "scale": "~586 GB / 70k+ files",
     "task": "Dexterous prosthetic control with force decoding and somatosensory ICMS feedback",
@@ -2166,8 +2166,8 @@
     "papers": 35,
     "region": "M1 + dorsal premotor (PMd)",
     "depth": "Intracortical",
-    "x": 405,
-    "y": 125,
+    "x": 438,
+    "y": 133,
     "insight": "Shows putatively preparatory population events are conserved whether reaches are delayed, self-initiated, or reactive—core Churchland-lab dynamics dataset beyond the maze/NLB releases.",
     "scale": "~447 MB MATLAB · trajectories and population analyses",
     "task": "Delayed, self-timed, and reactive reaching with preparatory-state parsing",
@@ -2188,7 +2188,7 @@
     "papers": 2,
     "region": "Somatosensory cortex (S1 hand)",
     "depth": "Intracortical",
-    "x": 528,
+    "x": 488,
     "y": 152,
     "insight": "Decade-scale ICMS safety/efficacy across Pitt+Chicago: >168M pulses, stable hand percepts, slow threshold drift—foundation dataset for sensory neuroprostheses.",
     "scale": "5 SCI participants · combined ~27 implant-years",
@@ -2210,8 +2210,8 @@
     "papers": 2,
     "region": "Somatosensory cortex (S1)",
     "depth": "Intracortical",
-    "x": 537,
-    "y": 171,
+    "x": 488,
+    "y": 166,
     "insight": "Shows overlapping multi-electrode projected fields yield more localizable/intense touch than single electrodes—key for bionic-hand contact localization.",
     "scale": "3 SCI participants",
     "task": "ICMS projected-field mapping and rapid tactile localization with single vs multi-electrode stimulation",
@@ -2232,8 +2232,8 @@
     "papers": 2,
     "region": "Somatosensory cortex (S1 hand)",
     "depth": "Intracortical",
-    "x": 529,
-    "y": 158,
+    "x": 480,
+    "y": 153,
     "insight": "Spatiotemporally patterned ICMS evokes edge geometry and controllable tactile motion—richer artificial touch for brain-controlled hands (Valle/Bensmaia).",
     "scale": "Patterned multi-electrode S1 ICMS psychophysics",
     "task": "Patterned multi-electrode ICMS for edges, shapes, and apparent tactile motion",
@@ -2252,9 +2252,9 @@
     "sublab": "CorticalBionics · UPitt / UChicago",
     "authors": "Shelchkova, Collinger",
     "papers": 2,
-    "region": "Somatosensory cortex (S1)",
+    "region": "M1 + S1 (hand)",
     "depth": "Intracortical",
-    "x": 538,
+    "x": 468,
     "y": 164,
     "insight": "ICMS in S1 drives task-dependent, spatially patterned M1 activity (some near-monosynaptic)—explains why biomimetic contact-transient stimulation preserves BCI decoding better than sustained ICMS.",
     "scale": "3 participants (NCT01894802)",
@@ -2276,8 +2276,8 @@
     "papers": 1,
     "region": "Somatosensory cortex (S1 hand)",
     "depth": "Intracortical",
-    "x": 530,
-    "y": 151,
+    "x": 485,
+    "y": 159,
     "insight": "Participants self-tune ICMS parameters for virtual objects and recreate object-appropriate tactile qualities—shows S1 microstimulation can carry richer object semantics than intensity alone.",
     "scale": "3 male tetraplegic participants",
     "task": "Blinded self-customized ICMS profiles matched to virtual object tactile characteristics",
@@ -2386,8 +2386,8 @@
     "papers": 12,
     "region": "Ventral visual pathway (V1–IT)",
     "depth": "Intracortical",
-    "x": 617,
-    "y": 312,
+    "x": 610,
+    "y": 332,
     "insight": "Massive free-viewing natural-image corpus spanning the macaque ventral stream—millions of fixations for hierarchical visual representation learning.",
     "scale": "13 monkeys · 883 h · 4.6M fixations · ~53 GB",
     "task": "Natural-image free viewing with eye tracking across ventral visual areas",
@@ -2408,8 +2408,8 @@
     "papers": 20,
     "region": "Primary visual cortex (V1)",
     "depth": "Intracortical",
-    "x": 695,
-    "y": 260,
+    "x": 731,
+    "y": 278,
     "insight": "Utah-array V1 responses to flashed natural images and gratings—classic population coding resource for natural-scene models in primary visual cortex.",
     "scale": "Multi-electrode anesthetized macaque V1",
     "task": "Static natural images and gratings flashed during V1 Utah-array recording",
@@ -2430,8 +2430,8 @@
     "papers": 15,
     "region": "Primary visual cortex (V1)",
     "depth": "Intracortical",
-    "x": 673,
-    "y": 263,
+    "x": 712,
+    "y": 277,
     "insight": "Paired spontaneous and visually evoked Utah-array V1 population activity—including gratings, natural-scene movie, and noise—for network-state and correlation analyses.",
     "scale": "~180 MB compressed · ~70–100 units/array",
     "task": "Gray-screen spontaneous activity plus gratings, natural movie, and noise movies",
@@ -2452,8 +2452,8 @@
     "papers": 40,
     "region": "Anterior IT face patch (AM)",
     "depth": "Intracortical",
-    "x": 549,
-    "y": 386,
+    "x": 440,
+    "y": 402,
     "insight": "Canonical macaque face-patch single-unit set—25 identities × 8 head orientations for viewpoint-invariant face identity decoding.",
     "scale": "MATLAB/CSV · Freiwald–Tsao FaceViews AM",
     "task": "Passive viewing of faces across identity and head orientation",
@@ -2474,8 +2474,8 @@
     "papers": 12,
     "region": "Visual cortex (V1 / V4)",
     "depth": "Intracortical",
-    "x": 664,
-    "y": 259,
+    "x": 687,
+    "y": 268,
     "insight": "Chronic 16×Utah (1024-ch) V1+V4 resting-state corpus with overlapping RFs—large-scale LFP/MUA for intrinsic visual cortical dynamics (EBRAINS / GIN).",
     "scale": "16 Utah arrays · 1024 channels · 3 resting sessions/monkey (~22–42 min each) + fixation/RF",
     "task": "Eyes-closed / screen-off resting state; companion fixation checkerboard and RF-mapping sessions",
@@ -2496,8 +2496,8 @@
     "papers": 8,
     "region": "Visual cortex (V3)",
     "depth": "Intracortical (microwires)",
-    "x": 660,
-    "y": 289,
+    "x": 702,
+    "y": 296,
     "insight": "First quantitative human V3 spiking + LFP from chronic microwires—clear RFs and macaque-like tuning, plus context/attention tasks (controlled EBRAINS access).",
     "scale": "2 microwires · spikes + LFP · contextual-modulation and curve-tracing tasks",
     "task": "Receptive-field mapping; contextual modulation and curve-tracing (Self et al., 2016 protocols)",
@@ -2518,8 +2518,8 @@
     "papers": 85,
     "region": "M1 + dorsal premotor (PMd)",
     "depth": "Intracortical",
-    "x": 400,
-    "y": 122,
+    "x": 436,
+    "y": 156,
     "insight": "Classic open 10×10 Utah motor-cortex corpus for delayed reach-to-grasp—raw 30 kHz, LFP, online/offline spikes, and rich task events (GIN + EBRAINS).",
     "scale": "2 monkeys · chronic 96-ch Utah · sessions 10–20 min · continuous raw + LFP + sorted spikes",
     "task": "Instructed delayed reach-to-grasp with object grip conditions",
@@ -2540,8 +2540,8 @@
     "papers": 6,
     "region": "Primary visual cortex (V1)",
     "depth": "Intracortical",
-    "x": 687,
-    "y": 252,
+    "x": 722,
+    "y": 275,
     "insight": "Multi-Utah V1 MUA during passive viewing of full vs quadrant-occluded natural scenes—tests contextual fill-in under degraded feedforward input.",
     "scale": "Monkey B: 6×5×5 Utah (144 sites); monkey L: 14×8×8 Utah (896 sites)",
     "task": "Passive viewing of 24 natural scenes ± bottom-right occlusion",
@@ -2562,8 +2562,8 @@
     "papers": 15,
     "region": "Primary visual cortex (V1)",
     "depth": "Intracortical",
-    "x": 676,
-    "y": 268,
+    "x": 728,
+    "y": 267,
     "insight": "Chronic V1 array MUA for figure-ground proto-objects—learning and attention suppress background; naïve → trained → fixation → attentional-control phases.",
     "scale": "Trial-wise + condition-averaged MUA + eye data",
     "task": "Shape discrimination (n/u textures); passive fixation; attentional control",
@@ -2584,8 +2584,8 @@
     "papers": 10,
     "region": "Visual cortex (V1 / V4)",
     "depth": "Intracortical + whole-brain fMRI",
-    "x": 661,
-    "y": 261,
+    "x": 697,
+    "y": 268,
     "insight": "Bridges BOLD pRFs to Utah-array MUA/LFP pRFs in the same NHP visual hierarchy—shows fMRI pRFs track MUA (and gamma LFP) most closely.",
     "scale": "Preprocessed whole-brain fMRI + V1/V4 electrophysiology + analysis scripts",
     "task": "Population receptive-field mapping visual stimuli (Klink et al., 2021)",
@@ -2606,8 +2606,8 @@
     "papers": 14,
     "region": "Visual cortex (V4)",
     "depth": "Intracortical",
-    "x": 650,
-    "y": 254,
+    "x": 668,
+    "y": 286,
     "insight": "Causal feedforward/feedback dissection via multi-electrode microstimulation during figure-ground texture segregation—links V1↔V4 interactions to perception.",
     "scale": "Multi-electrode extracellular + microstimulation",
     "task": "Figure-ground segregation with intracortical microstimulation (Klink et al., 2017)",
@@ -2628,8 +2628,8 @@
     "papers": 4,
     "region": "vlPFC + posterior parietal",
     "depth": "Intracortical",
-    "x": 297,
-    "y": 226,
+    "x": 284,
+    "y": 260,
     "insight": "Dual Utah arrays in macaque vlPFC and PPC during a local-global image-sequence no-report task—MUA for prefrontal-parietal predictive processing.",
     "scale": "2 monkeys · Utah arrays in vlPFC (45a) and PPC (7a/7b)",
     "task": "Local-global visual sequence / no-report paradigm",
@@ -2650,8 +2650,8 @@
     "papers": 4,
     "region": "Ventrolateral prefrontal (vlPFC)",
     "depth": "Intracortical",
-    "x": 251,
-    "y": 247,
+    "x": 270,
+    "y": 258,
     "insight": "Companion Utah vlPFC+PPC MUA during rapid serial visual presentation (RSVP) no-report—pairs with the local-global release for prefrontal-parietal visual dynamics.",
     "scale": "2 monkeys · Utah arrays vlPFC + PPC",
     "task": "Rapid serial visual presentation (RSVP) no-report paradigm",
@@ -2980,8 +2980,8 @@
     "papers": 8,
     "region": "Motor cortex hand-knob (M1)",
     "depth": "Intracortical",
-    "x": 431,
-    "y": 157,
+    "x": 461,
+    "y": 170,
     "insight": "Utah-array motor cortex during executed vs imagined isometric wrist extensions—shared dynamics reoriented into an imagery-specific subspace (Dekleva et al.). DABI ActionImagery deposit.",
     "scale": "4.78 GB · 1 file (DABI); 2 participants, multiple sessions",
     "task": "Isometric wrist-extension force targets: executed action vs motor imagery",
@@ -3002,8 +3002,8 @@
     "papers": 3,
     "region": "Motor cortex (M1 arm/hand)",
     "depth": "Intracortical",
-    "x": 450,
-    "y": 153,
+    "x": 448,
+    "y": 159,
     "insight": "Real-time asynchronous multi-unit classifier for a physical flip-bucket task—self-paced intracortical control beyond cued center-out blocks.",
     "scale": "~35 GB / 417 files",
     "task": "Asynchronous real-world object interaction (flip-that-bucket) with MUA decoding",
@@ -3232,9 +3232,9 @@
 
     // 1) Interior + cortical rim nodes inside the brain volume
     // Keep the mesh light — hundreds of SVG lines/circles make zoom/pan expensive.
-    const minDist = 30;
+    const minDist = 25;
     let attempts = 0;
-    while (pts.length < 110 && attempts < 14000) {
+    while (pts.length < 160 && attempts < 20000) {
       attempts++;
       const x = 140 + rand() * 640;
       const y = 80 + rand() * 495;
@@ -3281,12 +3281,12 @@
       });
     }
 
-    // 3) Connect each mesh node to 2-3 nearest neighbors within range (keeping brain contour intact)
+    // 3) Connect each mesh node to its nearest neighbors within range (keeping brain contour intact)
     const edges = [];
     const seen = new Set();
     for (let i = 0; i < pts.length; i++) {
       const p = pts[i];
-      const maxD = p.outer ? 88 : 54;
+      const maxD = p.outer ? 88 : 68;
       const cand = [];
       for (let j = 0; j < pts.length; j++) {
         if (i === j) continue;
@@ -3296,7 +3296,7 @@
         if (d <= maxD) cand.push({ j, d });
       }
       cand.sort((a, b) => a.d - b.d);
-      const k = p.outer ? 2 : 3;
+      const k = p.outer ? 2 : 5;
       for (let m = 0; m < Math.min(k, cand.length); m++) {
         const j = cand[m].j;
         const key = i < j ? `${i}-${j}` : `${j}-${i}`;
@@ -3311,6 +3311,43 @@
         seen.add(key);
         edges.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, outer: Boolean(p.outer) });
       }
+    }
+
+    // 4) Bridge any isolated islands so the inner mesh is one connected network (Prim's MST)
+    const inner = [];
+    for (let i = 0; i < pts.length; i++) if (!pts[i].outer) inner.push(i);
+    const inTree = new Set([inner[0]]);
+    const best = new Map();
+    const relax = (i) => {
+      for (const j of inner) {
+        if (inTree.has(j)) continue;
+        const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+        const cur = best.get(j);
+        if (!cur || d < cur.d) best.set(j, { d, from: i });
+      }
+    };
+    relax(inner[0]);
+    while (inTree.size < inner.length) {
+      let pick = -1;
+      let pickD = Infinity;
+      for (const [j, v] of best) {
+        if (v.d < pickD) {
+          pickD = v.d;
+          pick = j;
+        }
+      }
+      if (pick < 0) break;
+      const from = best.get(pick).from;
+      best.delete(pick);
+      inTree.add(pick);
+      const key = from < pick ? `${from}-${pick}` : `${pick}-${from}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        const p = pts[from];
+        const q = pts[pick];
+        edges.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, outer: false });
+      }
+      relax(pick);
     }
 
     return { pts, edges };
@@ -3564,6 +3601,12 @@
           <!-- Subtle deep-subcortical glow for DBS orientation -->
           <ellipse cx="446" cy="318" rx="74" ry="42" fill="url(#subcorticalGlow)" pointer-events="none" />
 
+          <!-- Sulcal landmarks: central sulcus (precentral gyrus sits just anterior) and Sylvian fissure -->
+          <g class="bci-sulci" aria-hidden="true">
+            <path class="brain-sulcus" d="M490 94 C478 126 488 146 470 160 S454 198 448 214 S424 262 414 292" />
+            <path class="brain-sulcus" d="M286 308 C336 302 378 302 414 297 S500 282 562 254" />
+          </g>
+
           <!-- Same-lab edges layer -->
           <g class="bci-edges-layer">${edgesMarkup}</g>
 
@@ -3572,11 +3615,16 @@
 
           <!-- Anatomical labels overlay -->
           <g class="bci-anatomy-layer" aria-hidden="true">
-            <text class="brain-region-label" x="234" y="218">Frontal / DMFC</text>
-            <text class="brain-region-label" x="410" y="118" text-anchor="middle">Motor (M1 / PMd)</text>
-            <text class="brain-region-label" x="542" y="160">S1 / PPC</text>
+            <text class="brain-region-label" x="234" y="200">Frontal / DMFC</text>
+            <text class="brain-region-label" x="404" y="102" text-anchor="end">Motor · hand knob</text>
+            <text class="brain-region-label is-minor" x="404" y="203" text-anchor="end">55b</text>
+            <text class="brain-region-label is-minor" x="396" y="236" text-anchor="end">6v · speech</text>
+            <text class="brain-region-label" x="506" y="122">S1</text>
+            <text class="brain-region-label" x="580" y="150">PPC</text>
+            <text class="brain-region-label is-minor" x="534" y="262">SMG</text>
+            <text class="brain-depth-label" x="456" y="208">Central sulcus</text>
             <text class="brain-region-label" x="658" y="246">Visual</text>
-            <text class="brain-region-label" x="210" y="318">Broca / IFG</text>
+            <text class="brain-region-label" x="352" y="292" text-anchor="end">Broca / IFG</text>
             <text class="brain-depth-label" x="446" y="366" text-anchor="middle">Deep Subcortical (STN / Thalamus)</text>
             <text class="brain-region-label" x="366" y="432">Temporal / MTL</text>
             <text class="brain-region-label" x="580" y="476">Cerebellum</text>
@@ -4256,7 +4304,7 @@
         <div class="bci-suggest-row" data-bci-suggest-intro>
           <div class="bci-suggest-copy">
             <strong>Spot a mistake or missing dataset?</strong>
-            <span>This catalog is AI-assisted and may have errors or gaps. Send a correction or tip—or <a class="bci-page-email" href="mailto:tsam_kiu_pun@brown.edu">email me</a>.</span>
+            <span>This catalog is AI-assisted and may have errors or gaps. Send a correction or tip—or <a class="bci-page-email" href="mailto:ewinatkpun@gmail.com?subject=%5Bibci-catalog%5D%20">email me</a>.</span>
           </div>
           <div class="bci-suggest-actions">
             <button type="button" class="bci-suggest-toggle" data-bci-suggest-toggle>Send feedback</button>
@@ -4370,7 +4418,7 @@
     const suggestStatus = root.querySelector("[data-bci-suggest-status]");
     const suggestThanks = root.querySelector("[data-bci-suggest-thanks]");
     const suggestIntro = root.querySelector("[data-bci-suggest-intro]");
-    const SUGGEST_ENDPOINT = "https://formsubmit.co/ajax/tsam_kiu_pun@brown.edu";
+    const SUGGEST_ENDPOINT = "https://formsubmit.co/ajax/ewinatkpun@gmail.com";
 
     if (suggestToggle && suggestForm) {
       suggestToggle.addEventListener("click", () => {
@@ -4416,7 +4464,7 @@
               Accept: "application/json",
             },
             body: JSON.stringify({
-              _subject: `[catalog feedback] ${payload.name}`,
+              _subject: `[ibci-catalog] ${payload.name}`,
               name: payload.name,
               url: payload.url,
               email: payload.email || "not provided",
@@ -4424,11 +4472,16 @@
               _template: "table",
             }),
           });
-          if (!res.ok) throw new Error(`submit failed (${res.status})`);
+          // FormSubmit answers 200 with success:"false" when the form isn't activated
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok || String(body.success) !== "true") {
+            throw new Error(body.message || `submit failed (${res.status})`);
+          }
           showSuggestThanks();
         } catch (err) {
           if (suggestStatus) {
-            suggestStatus.textContent = "Couldn’t send right now—try again in a moment.";
+            suggestStatus.innerHTML =
+              'Couldn’t send right now—please <a class="bci-page-email" href="mailto:ewinatkpun@gmail.com?subject=%5Bibci-catalog%5D%20">email me</a> instead.';
           }
           if (submitBtn) submitBtn.disabled = false;
         }
