@@ -207,6 +207,24 @@ body.is-wide-page > footer {
   cursor: pointer;
 }
 
+.bci-suggest-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  border-radius: 50%;
+
+  svg {
+    transition: transform 0.18s ease;
+  }
+
+  &[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+}
+
 .bci-suggest-toggle:hover,
 .bci-suggest-submit:hover {
   border-color: rgba(240, 201, 168, 0.6);

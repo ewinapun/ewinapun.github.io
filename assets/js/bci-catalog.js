@@ -4307,7 +4307,9 @@
             <span>This catalog is AI-assisted and may have errors or gaps. Send a correction or tip—or <a class="bci-page-email" href="mailto:ewinatkpun@gmail.com?subject=%5Bibci-catalog%5D%20">email me</a>.</span>
           </div>
           <div class="bci-suggest-actions">
-            <button type="button" class="bci-suggest-toggle" data-bci-suggest-toggle>Send feedback</button>
+            <button type="button" class="bci-suggest-toggle" data-bci-suggest-toggle aria-expanded="false" aria-label="Send feedback" title="Send feedback">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
           </div>
         </div>
         <form class="bci-suggest-form" data-bci-suggest-form hidden>
