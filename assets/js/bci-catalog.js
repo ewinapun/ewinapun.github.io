@@ -4414,7 +4414,8 @@
     const suggestStatus = root.querySelector("[data-bci-suggest-status]");
     const suggestThanks = root.querySelector("[data-bci-suggest-thanks]");
     const suggestIntro = root.querySelector("[data-bci-suggest-intro]");
-    const SUGGEST_ENDPOINT = "https://formsubmit.co/ajax/bf2fe3ff70fbd5bf7b6eb7f506173636";
+    const SUGGEST_ENDPOINT = "https://api.web3forms.com/submit";
+    const SUGGEST_ACCESS_KEY = "013d1709-8ba7-4829-9271-ff1f6472de5f";
 
     if (suggestToggle && suggestForm) {
       suggestToggle.addEventListener("click", () => {
@@ -4451,7 +4452,7 @@
         }
         const submitBtn = suggestForm.querySelector(".bci-suggest-submit");
         if (submitBtn) submitBtn.disabled = true;
-        if (suggestStatus) suggestStatus.textContent = "Sending… this can take up to a minute.";
+        if (suggestStatus) suggestStatus.textContent = "Sending…";
         try {
           const res = await fetch(SUGGEST_ENDPOINT, {
             method: "POST",
@@ -4460,17 +4461,17 @@
               Accept: "application/json",
             },
             body: JSON.stringify({
-              _subject: `[ibci-catalog] ${payload.name}`,
+              access_key: SUGGEST_ACCESS_KEY,
+              subject: `[ibci-catalog] ${payload.name}`,
+              from_name: "iBCI catalog feedback",
               name: payload.name,
-              url: payload.url,
-              email: payload.email || "not provided",
-              notes: payload.notes || "none",
-              _template: "table",
+              url: payload.url || "none",
+              ...(payload.email ? { email: payload.email } : {}),
+              message: payload.notes || "none",
             }),
           });
-          // FormSubmit answers 200 with success:"false" when the form isn't activated
           const body = await res.json().catch(() => ({}));
-          if (!res.ok || String(body.success) !== "true") {
+          if (!res.ok || body.success !== true) {
             throw new Error(body.message || `submit failed (${res.status})`);
           }
           showSuggestThanks();
