@@ -4451,7 +4451,7 @@
         }
         const submitBtn = suggestForm.querySelector(".bci-suggest-submit");
         if (submitBtn) submitBtn.disabled = true;
-        if (suggestStatus) suggestStatus.textContent = "Sending…";
+        if (suggestStatus) suggestStatus.textContent = "Sending… this can take up to a minute.";
         try {
           const res = await fetch(SUGGEST_ENDPOINT, {
             method: "POST",
