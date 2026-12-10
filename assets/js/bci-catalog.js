@@ -4036,16 +4036,21 @@
       btn.classList.toggle("is-active", btn.getAttribute("data-label-mode") === state.labelMode);
     });
 
+    // A clicked node pins its box (clickable links); hover only previews when nothing is pinned
     const tooltip = root.querySelector("[data-bci-tooltip]");
-    if (focusNode && visibleIds.has(focusNode.id)) {
-      if (tooltip.dataset.forId !== focusNode.id) {
-        tooltip.innerHTML = cardBodyHtml(focusNode);
-        tooltip.dataset.forId = focusNode.id;
+    const pinnedNode =
+      state.selectedId && visibleIds.has(state.selectedId) ? DATA_BY_ID[state.selectedId] : null;
+    const tipNode = pinnedNode || (focusNode && visibleIds.has(focusNode.id) ? focusNode : null);
+    if (tipNode) {
+      if (tooltip.dataset.forId !== tipNode.id) {
+        tooltip.innerHTML = cardBodyHtml(tipNode);
+        tooltip.dataset.forId = tipNode.id;
       }
       tooltip.classList.add("is-visible");
-      positionTooltip(root, focusNode, tooltip);
+      tooltip.classList.toggle("is-pinned", Boolean(pinnedNode));
+      positionTooltip(root, tipNode, tooltip);
     } else {
-      tooltip.classList.remove("is-visible");
+      tooltip.classList.remove("is-visible", "is-pinned");
       tooltip.style.left = "";
       tooltip.style.top = "";
       tooltip.style.right = "";
@@ -4543,6 +4548,11 @@
     root.addEventListener("click", (e) => {
       if (pan.suppressClick) {
         pan.suppressClick = false;
+        return;
+      }
+
+      // Inside the pinned box: let links open; don't hit-test nodes underneath or clear selection
+      if (e.target.closest(".bci-tooltip") && !e.target.closest("[data-group][data-value]")) {
         return;
       }
 

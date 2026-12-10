@@ -1085,6 +1085,11 @@ body.is-wide-page > footer {
   opacity: 1;
 }
 
+.bci-tooltip.is-pinned {
+  pointer-events: auto;
+  cursor: auto;
+}
+
 /* Tablet / mid-width: keep left list sidebar + graph */
 @media (max-width: 980px) {
   .bci-suggest-grid {
