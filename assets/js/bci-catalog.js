@@ -4304,7 +4304,7 @@
         <div class="bci-suggest-row" data-bci-suggest-intro>
           <div class="bci-suggest-copy">
             <strong>Spot a mistake or missing dataset?</strong>
-            <span>This catalog is AI-assisted and may have errors or gaps. Send a correction or tip—or <a class="bci-page-email" href="mailto:ewinatkpun@gmail.com?subject=%5Bibci-catalog%5D%20">email me</a>.</span>
+            <span>This catalog is AI-assisted and may have errors or gaps. Send a correction or tip.</span>
           </div>
           <div class="bci-suggest-actions">
             <button type="button" class="bci-suggest-toggle" data-bci-suggest-toggle aria-expanded="false" aria-label="Send feedback" title="Send feedback">
