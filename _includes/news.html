@@ -1,9 +1,17 @@
 <div class="news">
   <h2>news</h2>
   {% if site.news  %}
-    <table>
     {% assign news = site.news | sort: "date" | reverse %}
-    {% for item in news limit: site.news_limit %}
+    {% if site.news_limit %}{% assign news = news | slice: 0, site.news_limit %}{% endif %}
+    {% assign news_visible = 5 %}
+    {% assign news_split = news_visible | plus: 1 %}
+    <table>
+    <tbody>
+    {% for item in news %}
+      {% if forloop.index == news_split %}
+    </tbody>
+    <tbody id="news-more" hidden>
+      {% endif %}
       <tr>
         <td class="date">{{ item.date | date: "%b %-d, %Y" }}</td>
         <td class="announcement">
@@ -15,7 +23,12 @@
         </td>
       </tr>
     {% endfor %}
+    </tbody>
     </table>
+    {% if news.size > news_visible %}
+    <button type="button" class="news-toggle" aria-expanded="false" aria-controls="news-more"
+      onclick="var m=document.getElementById('news-more'),open=m.hidden;m.hidden=!open;this.setAttribute('aria-expanded',open);this.textContent=open?'see less':'see more ({{ news.size | minus: news_visible }})';">see more ({{ news.size | minus: news_visible }})</button>
+    {% endif %}
   {% else %}
     <p>No news so far...</p>
   {% endif %}
